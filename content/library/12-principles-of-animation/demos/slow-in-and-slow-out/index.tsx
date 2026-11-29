@@ -1,6 +1,7 @@
 "use client";
 
 import { type EasingDefinition, motion } from "motion/react";
+import { Frame } from "@/components/frame";
 import styles from "./styles.module.css";
 
 interface VisualizationProps {
@@ -118,16 +119,18 @@ const Visualization = ({ ease, name }: VisualizationProps) => {
 
 export function SlowInSlowOut() {
   return (
-    <div className={styles.container}>
-      <div className={styles.grid}>
-        {EASING_FUNCTIONS.map((easeFunction) => (
-          <Visualization
-            key={easeFunction.name}
-            ease={easeFunction.ease}
-            name={easeFunction.name}
-          />
-        ))}
+    <Frame>
+      <div className={styles.container}>
+        <div className={styles.grid}>
+          {EASING_FUNCTIONS.map((easeFunction) => (
+            <Visualization
+              key={easeFunction.name}
+              ease={easeFunction.ease}
+              name={easeFunction.name}
+            />
+          ))}
+        </div>
       </div>
-    </div>
+    </Frame>
   );
 }

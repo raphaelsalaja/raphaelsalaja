@@ -42,7 +42,7 @@ export function CycleFigure() {
   return (
     <Figure
       title="Shrinking Cycles"
-      label="A line rising and falling in hills. Baroque is a long, slow hill. Modernism is shorter, postmodernism shorter again, and the feed is a row of tiny spikes, each gone almost as soon as it starts."
+      label="Each hill is shorter than the last."
       viewBox="0 36 480 100"
       labels={["Then", "Now"]}
     >
@@ -83,7 +83,7 @@ export function HierarchyFigure() {
   return (
     <Figure
       title="Card Hierarchy"
-      label="Two cards with the same content. In the first, six lines of equal weight sit evenly spaced. In the second, a short heavy heading comes first, then three lighter lines, then a button, with space between each group."
+      label="Six equal lines, then a heading and a button."
       viewBox="0 12 480 132"
     >
       {cards.map(({ name, x }) => (
@@ -177,7 +177,7 @@ export function ConnectFigure() {
   return (
     <Figure
       title="Sources of Taste"
-      label="Your work sits in the middle, connected to six sources around it: hardware, film, music, print, architecture and fashion. Some of the sources are connected to each other too."
+      label="A few of the sources join each other."
       viewBox="0 7 480 145"
     >
       {crossings.map(([a, b]) => (

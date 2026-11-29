@@ -4,6 +4,7 @@ import { Dialog } from "@base-ui/react/dialog";
 import { genie } from "@web-kits/springboard";
 import { useOrigin } from "@web-kits/springboard/react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Frame } from "@/components/frame";
 import {
   AppWindow,
   DOCK,
@@ -71,7 +72,7 @@ export function Genie() {
     setOrder((current) => [...current.filter((other) => other !== id), id]);
 
   return (
-    <div className={styles.demo} data-demo-id="genie">
+    <Frame className={styles.demo} data-demo-id="genie">
       <Screen ref={setScreen}>
         <div ref={setLayer} className={desktop.windows} />
         {layer &&
@@ -119,7 +120,7 @@ export function Genie() {
           )}
         </Dock>
       </Screen>
-    </div>
+    </Frame>
   );
 }
 

@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
+import { Frame } from "@/components/frame";
 import styles from "./styles.module.css";
 
 const transitions = {
@@ -42,119 +43,121 @@ export const LowBatteryNotification = () => {
   }, []);
 
   return (
-    <div className={styles.frame}>
-      <motion.div
-        ref={ref}
-        onClick={handleClick}
-        className={styles.island}
-        whileTap={{ scale: 0.95 }}
-        whileHover={{ cursor: "pointer" }}
-        transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
-        style={{ borderRadius: "40px" }}
-        layout
-      >
-        <AnimatePresence mode="popLayout">
-          {isOpen ? (
-            <motion.div
-              key="open"
-              transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
-              {...transitions.blur}
-              className={styles.content}
-              layoutId="battery-icon"
-            >
-              <div className={styles.leading}>
-                <span className={styles.level}>10% Battery</span>
-
-                <motion.span
-                  className={styles.mode}
-                  initial={{ opacity: 0, filter: "blur(2px)" }}
-                  animate={{
-                    color: isLowPowerMode ? "#FEC642" : "#808080",
-                    opacity: 1,
-                    filter: "blur(0px)",
-                  }}
-                  exit={{ opacity: 0, filter: "blur(2px)" }}
-                  transition={{ duration: 0.2 }}
-                  key={isLowPowerMode ? "low-power" : "normal"}
-                >
-                  {isLowPowerMode
-                    ? "Low Power Mode Enabled"
-                    : "Tap to turn on Low Power Mode"}
-                </motion.span>
-              </div>
+    <Frame>
+      <div className={styles.frame}>
+        <motion.div
+          ref={ref}
+          onClick={handleClick}
+          className={styles.island}
+          whileTap={{ scale: 0.95 }}
+          whileHover={{ cursor: "pointer" }}
+          transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
+          style={{ borderRadius: "40px" }}
+          layout
+        >
+          <AnimatePresence mode="popLayout">
+            {isOpen ? (
               <motion.div
-                className={styles.trailing}
-                animate={{
-                  backgroundColor: isLowPowerMode ? "#FEC642" : "#330d0e",
-                }}
-                transition={{ duration: 0.3 }}
+                key="open"
+                transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
+                {...transitions.blur}
+                className={styles.content}
+                layoutId="battery-icon"
               >
-                <AnimatePresence>
-                  {!isLowPowerMode && (
-                    <motion.div
-                      initial={{ opacity: 0 }}
-                      animate={{
-                        opacity: 1,
-                        filter: [
-                          "brightness(1)",
-                          "brightness(1.5)",
-                          "brightness(1)",
-                        ],
-                      }}
-                      exit={{ opacity: 0 }}
-                      className={styles.container}
-                      transition={{
-                        filter: {
-                          duration: 1.5,
-                          repeatDelay: 0.5,
-                          repeat: Number.POSITIVE_INFINITY,
-                          ease: "linear",
-                        },
-                        default: { duration: 0.2 },
-                      }}
-                    >
+                <div className={styles.leading}>
+                  <span className={styles.level}>10% Battery</span>
+
+                  <motion.span
+                    className={styles.mode}
+                    initial={{ opacity: 0, filter: "blur(2px)" }}
+                    animate={{
+                      color: isLowPowerMode ? "#FEC642" : "#808080",
+                      opacity: 1,
+                      filter: "blur(0px)",
+                    }}
+                    exit={{ opacity: 0, filter: "blur(2px)" }}
+                    transition={{ duration: 0.2 }}
+                    key={isLowPowerMode ? "low-power" : "normal"}
+                  >
+                    {isLowPowerMode
+                      ? "Low Power Mode Enabled"
+                      : "Tap to turn on Low Power Mode"}
+                  </motion.span>
+                </div>
+                <motion.div
+                  className={styles.trailing}
+                  animate={{
+                    backgroundColor: isLowPowerMode ? "#FEC642" : "#330d0e",
+                  }}
+                  transition={{ duration: 0.3 }}
+                >
+                  <AnimatePresence>
+                    {!isLowPowerMode && (
                       <motion.div
+                        initial={{ opacity: 0 }}
                         animate={{
-                          width: [6.46397, 35],
-                          height: [15.2309, 35],
-                          opacity: [0, 1, 0],
-                          borderRadius: [3.23199, 10000],
+                          opacity: 1,
+                          filter: [
+                            "brightness(1)",
+                            "brightness(1.5)",
+                            "brightness(1)",
+                          ],
                         }}
+                        exit={{ opacity: 0 }}
+                        className={styles.container}
                         transition={{
-                          default: {
+                          filter: {
                             duration: 1.5,
                             repeatDelay: 0.5,
                             repeat: Number.POSITIVE_INFINITY,
                             ease: "linear",
                           },
-                          opacity: {
-                            duration: 1.5,
-                            repeat: Number.POSITIVE_INFINITY,
-                            repeatDelay: 0.5,
-                            ease: "linear",
-                            delay: 0.04,
-                          },
+                          default: { duration: 0.2 },
                         }}
-                        className={styles.ring}
-                      />
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-                <LowPowerModeIcon isLowPowerMode={isLowPowerMode} />
+                      >
+                        <motion.div
+                          animate={{
+                            width: [6.46397, 35],
+                            height: [15.2309, 35],
+                            opacity: [0, 1, 0],
+                            borderRadius: [3.23199, 10000],
+                          }}
+                          transition={{
+                            default: {
+                              duration: 1.5,
+                              repeatDelay: 0.5,
+                              repeat: Number.POSITIVE_INFINITY,
+                              ease: "linear",
+                            },
+                            opacity: {
+                              duration: 1.5,
+                              repeat: Number.POSITIVE_INFINITY,
+                              repeatDelay: 0.5,
+                              ease: "linear",
+                              delay: 0.04,
+                            },
+                          }}
+                          className={styles.ring}
+                        />
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                  <LowPowerModeIcon isLowPowerMode={isLowPowerMode} />
+                </motion.div>
               </motion.div>
-            </motion.div>
-          ) : (
-            <motion.div
-              key="closed"
-              transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
-              {...transitions.blur}
-              layoutId="battery-icon"
-              style={{ height: "38px" }}
-            />
-          )}
-        </AnimatePresence>
-      </motion.div>
-    </div>
+            ) : (
+              <motion.div
+                key="closed"
+                transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
+                {...transitions.blur}
+                layoutId="battery-icon"
+                style={{ height: "38px" }}
+              />
+            )}
+          </AnimatePresence>
+        </motion.div>
+      </div>
+    </Frame>
   );
 };
 

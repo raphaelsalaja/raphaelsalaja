@@ -19,7 +19,7 @@ export function CopiesFigure() {
   return (
     <Figure
       title="Copies Spreading"
-      label="One dot on the left branches into two, then four, eight and sixteen. A single copy of an idea, passed on until it reaches everyone after."
+      label="The first dot is still there after sixteen copies."
       viewBox="0 6 480 170"
       labels={["One person learns it", "Everyone after them"]}
     >
@@ -73,7 +73,7 @@ export function GateFigure() {
   return (
     <Figure
       title="Paywall and Free"
-      label="Two streams of readers moving right. Behind a paywall, most stop at the wall and only a few get through. Free to read, every one of them passes."
+      label="Behind the wall, one in four gets through."
       viewBox="0 6 480 122"
     >
       {ROWS.map(({ name, y, gated }) => (

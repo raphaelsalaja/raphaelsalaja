@@ -1,16 +1,7 @@
-/* The stage takes whatever height the panel beside it leaves */
-.column {
-  grid-template-rows: minmax(0, 1fr) auto;
-  align-self: stretch;
-}
-
 .stage {
   position: relative;
   min-height: 320px;
   overflow: hidden;
-  background: var(--background-primary);
-  border-radius: 10px;
-  box-shadow: 0 0 0 1px var(--border-primary);
 
   @media (max-width: 800px) {
     min-height: 0;

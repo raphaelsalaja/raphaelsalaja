@@ -1,16 +1,10 @@
-.demo {
-  display: flex;
-  flex-direction: column;
-  align-self: stretch;
-  width: 100%;
-}
-
 .stage {
   display: flex;
   flex: 1;
   flex-direction: column;
   gap: 16px;
   align-items: center;
+  justify-content: flex-start;
   padding: 24px 24px 16px;
 }
 

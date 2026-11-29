@@ -19,6 +19,7 @@ import {
   useState,
 } from "react";
 import { Control, Controls } from "@/components/controls";
+import { Frame } from "@/components/frame";
 import { Showcase } from "@/components/showcase";
 import {
   SHUTTERS,
@@ -197,65 +198,63 @@ export function BaseUI({ children }: { children: ReactNode }) {
         )
       }
     >
-      <div
+      <Frame
         ref={frame}
-        className={styles.frame}
+        className={styles.panes}
         style={{ "--rate": rate } as CSSProperties}
+        role="img"
+        aria-label={`A Base UI ${component.toLowerCase()} playing twice on a loop, on the left with motion blur and on the right without.`}
+        controls={
+          <Controls>
+            <Control
+              label="Component"
+              options={COMPONENTS}
+              value={component}
+              onChange={(next) => {
+                setComponent(next);
+                setStep(0);
+              }}
+            />
+            <Control
+              label="Technique"
+              options={TECHNIQUES}
+              value={technique}
+              onChange={setTechnique}
+            />
+            <Control
+              label="Shutter"
+              options={SHUTTERS}
+              value={shutter}
+              onChange={setShutter}
+            />
+            <Control
+              label="Speed"
+              options={SPEEDS}
+              value={speed}
+              onChange={setSpeed}
+            />
+          </Controls>
+        }
       >
-        <div
-          className={styles.panes}
-          role="img"
-          aria-label={`A Base UI ${component.toLowerCase()} playing twice on a loop, on the left with motion blur and on the right without.`}
-        >
-          <Pane
-            label="Motion Blur"
-            component={component}
-            blur
-            options={options}
-            rate={rate}
-            step={step}
-            Example={Example}
-          />
-          <Pane
-            label="No Motion Blur"
-            component={component}
-            blur={false}
-            options={options}
-            rate={rate}
-            step={step}
-            Example={Example}
-          />
-        </div>
-        <Controls>
-          <Control
-            label="Component"
-            options={COMPONENTS}
-            value={component}
-            onChange={(next) => {
-              setComponent(next);
-              setStep(0);
-            }}
-          />
-          <Control
-            label="Technique"
-            options={TECHNIQUES}
-            value={technique}
-            onChange={setTechnique}
-          />
-          <Control
-            label="Shutter"
-            options={SHUTTERS}
-            value={shutter}
-            onChange={setShutter}
-          />
-          <Control
-            label="Speed"
-            options={SPEEDS}
-            value={speed}
-            onChange={setSpeed}
-          />
-        </Controls>
-      </div>
+        <Pane
+          label="Motion Blur"
+          component={component}
+          blur
+          options={options}
+          rate={rate}
+          step={step}
+          Example={Example}
+        />
+        <Pane
+          label="No Motion Blur"
+          component={component}
+          blur={false}
+          options={options}
+          rate={rate}
+          step={step}
+          Example={Example}
+        />
+      </Frame>
     </Showcase>
   );
 }

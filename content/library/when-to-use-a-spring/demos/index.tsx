@@ -19,7 +19,7 @@ export function CurvesFigure() {
   return (
     <Figure
       title="Ease and Spring"
-      label="Two curves. The ease-out rises to the target and stops. The spring rises past the target, comes back and settles."
+      label="The spring goes past the target and comes back."
       viewBox="0 22 480 162"
     >
       {panels.map(({ name, x, fn, note }) => (
@@ -114,7 +114,7 @@ export function InterruptFigure() {
   return (
     <Figure
       title="Interrupted Motion"
-      label="Two curves that change direction at the same moment. The ease-out rises, then reverses with a sharp corner. The spring rises, slows, and turns around in a smooth arc."
+      label="The ease reverses at a corner. The spring turns in an arc."
       viewBox="0 22 480 174"
     >
       {turns.map(({ name, x, note, value }) => {

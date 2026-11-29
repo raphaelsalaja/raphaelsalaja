@@ -21,13 +21,11 @@
 
 .tile {
   position: relative;
+  display: block;
+  min-height: 0;
   aspect-ratio: 392 / 315;
-  margin: 0;
-  overflow: hidden;
   user-select: none;
   background: var(--example-tile);
-  border-radius: 12px;
-  box-shadow: 0 0 0 1px var(--border-primary);
 }
 
 .canvas {

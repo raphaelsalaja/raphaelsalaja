@@ -2,22 +2,7 @@ import { Children, isValidElement, type ReactNode } from "react";
 import { CodeBlock } from "@/components/code-block";
 import { Showcase } from "@/components/showcase";
 
-export function Demo({
-  wide,
-  children,
-}: {
-  /** Breaks out of the text column, for a stage with settings beside it. */
-  wide?: boolean;
-  children: ReactNode;
-}) {
-  if (wide) {
-    return (
-      <div data-demo data-wide>
-        {children}
-      </div>
-    );
-  }
-
+export function Demo({ children }: { children: ReactNode }) {
   const nodes = Children.toArray(children);
   const isCode = (node: ReactNode) =>
     isValidElement(node) && node.type === CodeBlock;

@@ -5,7 +5,7 @@ A spring is for things that have weight: a sheet coming up, a toggle settling or
 An easing curve is a fixed path from one value to another over a set time, but a spring is a simulation: it has a target, a stiffness and some friction, and it gets there however the physics says it should. That difference sounds academic until someone puts a hand on the thing.
 
 <CurvesFigure />
-<sub>The ease-out rises to the target and stops, while the spring carries past it, comes back and settles.</sub>
+<sub>The spring goes past the target and comes back.</sub>
 
 ## Where Springs Earn It
 
@@ -16,14 +16,14 @@ Drag the card below and let go, then throw it hard and gently under each setting
 <Demo>
   <SpringDemo />
 </Demo>
-<sub>The card grows slightly while it's dragged, then heads the same distance home on release: the ease takes the same path every time, and the springs carry the throw with them.</sub>
+<sub>The ease takes one path. The springs carry the throw.</sub>
 
 With the ease, every release looks identical however the card was moved. With a spring at zero bounce, a hard throw comes back fast and a gentle one drifts home. At 0.2 it goes slightly past where it started and settles back, which is the part that makes it feel like it has mass, and at 0.5 it wobbles, which is fun exactly once.
 
 The second case is interruption. If someone toggles a switch and changes their mind halfway through, an ease has to restart from wherever it was, usually with a visible hitch, but a spring just changes its target and turns around with the speed it already had, the way a real object would. Anything that can be interrupted is better on a spring, like a sheet that can be swiped away mid-open or a tab indicator someone clicks across quickly.
 
 <InterruptFigure />
-<sub>Both curves rise and change their mind at the same marked moment: the ease snaps into reverse at a sharp corner, and the spring keeps its speed and turns around in a smooth arc.</sub>
+<sub>The ease reverses at a corner. The spring turns in an arc.</sub>
 
 The third is anything pretending to be physical: a switch knob, a sheet that slides up from the bottom or a pill that moves between segments. The brain treats these as objects, so they should move like objects.
 

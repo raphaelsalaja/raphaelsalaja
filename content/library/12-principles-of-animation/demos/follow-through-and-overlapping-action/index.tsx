@@ -2,6 +2,7 @@
 
 import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import { useLayoutEffect, useRef, useState } from "react";
+import { Frame } from "@/components/frame";
 import { DiaBrowser } from "./dia-browser";
 import styles from "./styles.module.css";
 
@@ -217,62 +218,64 @@ export function FollowThroughAndOverlappingAction() {
   }, []);
 
   return (
-    <div ref={containerRef} className={styles.container}>
-      {(Object.keys(PANES) as Array<keyof typeof PANES>).map((key) => {
-        const { side, hiddenX } = PANES[key];
-        const t = transforms[key];
-        return (
-          <motion.div
-            key={key}
-            ref={(el) => {
-              paneRefs.current[key] = el;
-            }}
-            data-id={key}
-            className={styles.pane}
-            style={
-              {
-                "--magnet-bg": t.bg,
-                [side]: "16px",
-                top: "50%",
-                translate: "0 -50%",
-                scale: t.scale,
-                x: t.x,
-                y: t.y,
-              } as unknown as React.CSSProperties
-            }
-            animate={{
-              opacity: isDragging ? 1 : 0,
-              x: isDragging ? 0 : hiddenX,
-              scale: isDragging ? 1 : 0.8,
-              filter: isDragging ? "none" : "blur(4px)",
-            }}
-            transition={{
-              type: "spring",
-              stiffness: 150,
-              damping: 19,
-              mass: 1.2,
-            }}
-          />
-        );
-      })}
+    <Frame>
+      <div ref={containerRef} className={styles.container}>
+        {(Object.keys(PANES) as Array<keyof typeof PANES>).map((key) => {
+          const { side, hiddenX } = PANES[key];
+          const t = transforms[key];
+          return (
+            <motion.div
+              key={key}
+              ref={(el) => {
+                paneRefs.current[key] = el;
+              }}
+              data-id={key}
+              className={styles.pane}
+              style={
+                {
+                  "--magnet-bg": t.bg,
+                  [side]: "16px",
+                  top: "50%",
+                  translate: "0 -50%",
+                  scale: t.scale,
+                  x: t.x,
+                  y: t.y,
+                } as unknown as React.CSSProperties
+              }
+              animate={{
+                opacity: isDragging ? 1 : 0,
+                x: isDragging ? 0 : hiddenX,
+                scale: isDragging ? 1 : 0.8,
+                filter: isDragging ? "none" : "blur(4px)",
+              }}
+              transition={{
+                type: "spring",
+                stiffness: 150,
+                damping: 19,
+                mass: 1.2,
+              }}
+            />
+          );
+        })}
 
-      <DiaBrowser
-        drag
-        whileDrag={{ scale: 0.95, opacity: 0.8 }}
-        animate={{ scale: 1, opacity: 1 }}
-        dragSnapToOrigin
-        style={{
-          x: springX,
-          y: springY,
-          left: "50%",
-          top: "50%",
-          translate: "-50% -50%",
-        }}
-        onHoverStart={() => setIsDragging(true)}
-        onHoverEnd={() => setIsDragging(false)}
-        onDragStart={() => setIsDragging(true)}
-        onDragEnd={() => setIsDragging(false)}
-      />
-    </div>
+        <DiaBrowser
+          drag
+          whileDrag={{ scale: 0.95, opacity: 0.8 }}
+          animate={{ scale: 1, opacity: 1 }}
+          dragSnapToOrigin
+          style={{
+            x: springX,
+            y: springY,
+            left: "50%",
+            top: "50%",
+            translate: "-50% -50%",
+          }}
+          onHoverStart={() => setIsDragging(true)}
+          onHoverEnd={() => setIsDragging(false)}
+          onDragStart={() => setIsDragging(true)}
+          onDragEnd={() => setIsDragging(false)}
+        />
+      </div>
+    </Frame>
   );
 }

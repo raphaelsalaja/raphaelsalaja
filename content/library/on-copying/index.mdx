@@ -9,7 +9,7 @@ I'd open something I admired, like Linear, a system menu or a screen from my pho
 Copying gets a bad reputation because people stop at the surface, taking the radius and the shadow and calling it a style. That's the part a screenshot shows, so it's the part that gets taken.
 
 <LayersFigure />
-<sub>It starts as one surface labelled radius and shadow, pulls apart to show spacing, type and timing underneath, then closes up again.</sub>
+<sub>The stack pulls apart, then closes up again.</sub>
 
 Under the surface are three more layers: spacing (a scale someone chose and stuck to), type (a size and line height tuned against each other) and timing (a duration for every motion, and a reason one is shorter than the other). None of that is visible in a still, but all of it is why the thing feels the way it does.
 
@@ -22,7 +22,7 @@ I'd pick one small thing I could rebuild in an evening, like a menu, a toggle or
 Then I'd record the screen at full frame rate and play it back slowly, because most of what I was looking for happened in a few frames that I couldn't see at normal speed. I'd watch where it started moving from and whether the shadow came in with the shape or after it. I'd check whether the content faded in or was there from the first frame, and count the frames until it stopped.
 
 <FramesFigure />
-<sub>Over eight frames, about 117 milliseconds, the menu grows out of the button, the shadow arrives on the fourth frame and the content on the sixth.</sub>
+<sub>The shadow arrives on the fourth frame and the content on the sixth, about 117 milliseconds in.</sub>
 
 I'd rebuild it side by side with the recording and adjust until I couldn't tell which was which. That was the slow part, because the first version was always close and always wrong: the spring a bit too loose, the menu growing from the centre instead of the corner or the text moving with the container when it should have stayed still.
 
@@ -33,7 +33,7 @@ The adjusting is where the learning was, so here's a tiny version of it. The fil
 <Demo>
   <MatchDemo />
 </Demo>
-<sub>Each change to the duration or bounce sends both squares across the track together, and the status turns from Not yet to Matched when the outline lands on the same spring.</sub>
+<sub>It reads Matched when the outline lands on the same spring.</sub>
 
 With only nine combinations it takes a few tries and no more, but in a real interface the values are continuous, there are five things moving at once and the reference is a video, not a square. The loop was the same, though: I'd change one thing, watch, compare and repeat, and each round I got a little better at seeing what was off before I changed anything.
 

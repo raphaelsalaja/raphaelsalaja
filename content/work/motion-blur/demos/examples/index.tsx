@@ -1,6 +1,7 @@
 "use client";
 
 import { type ComponentType, useEffect, useRef } from "react";
+import { Frame } from "@/components/frame";
 import { DialogExample } from "./dialog";
 import { DrawerExample } from "./drawer";
 import { KanbanExample } from "./kanban";
@@ -36,18 +37,18 @@ export function Examples() {
   }, []);
 
   return (
-    <section
-      ref={bento}
-      className={styles.bento}
-      aria-label="Examples"
-      data-panels
-    >
+    <section ref={bento} className={styles.bento} aria-label="Examples">
       {EXAMPLES.map(({ label, Example }) => (
-        <figure key={label} className={styles.tile} aria-label={label}>
+        <Frame
+          key={label}
+          className={styles.tile}
+          role="figure"
+          aria-label={label}
+        >
           <div className={styles.canvas}>
             <Example />
           </div>
-        </figure>
+        </Frame>
       ))}
     </section>
   );

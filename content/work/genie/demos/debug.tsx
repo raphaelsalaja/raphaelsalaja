@@ -23,6 +23,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import { Control, ControlButton } from "@/components/controls";
+import { Frame } from "@/components/frame";
 import styles from "./debug.module.css";
 import {
   AppWindow,
@@ -536,61 +537,65 @@ function Group({
 export function GenieDebug() {
   const genie = useGenie();
   return (
-    <div className={styles.lab}>
-      <div className={styles.stageColumn}>
-        <GenieStage genie={genie} />
-        <Scrubber genie={genie} />
-      </div>
-      <div className={styles.panel}>
-        <Group title="Readout" grow>
-          <Readout genie={genie} />
-        </Group>
-        <Group title="Playback">
-          <div className={styles.pair}>
-            <ControlButton onClick={() => genie.play(1)}>
-              Minimise
-            </ControlButton>
-            <ControlButton onClick={() => genie.play(0)}>Restore</ControlButton>
-          </div>
-          <Control
-            label="Speed"
-            options={SPEEDS}
-            value={genie.speed}
-            onChange={genie.setSpeed}
-          />
-        </Group>
-        <Group title="Display">
-          <div className={styles.pair}>
-            <ControlButton
-              aria-pressed={genie.funnel}
-              onClick={() => genie.setFunnel((value) => !value)}
-            >
-              Funnel
-            </ControlButton>
-            <ControlButton
-              aria-pressed={genie.wire}
-              onClick={() => genie.setWire((value) => !value)}
-            >
-              Mesh
-            </ControlButton>
-            <ControlButton
-              aria-pressed={genie.fade}
-              onClick={() => genie.setFade((value) => !value)}
-            >
-              Fade
-            </ControlButton>
-            <ControlButton
-              aria-pressed={genie.blur}
-              onClick={() => genie.setBlur((value) => !value)}
-            >
-              Blur
-            </ControlButton>
-          </div>
-        </Group>
-        <ControlButton disabled={!genie.moved} onClick={genie.reset}>
-          Reset
-        </ControlButton>
-      </div>
-    </div>
+    <Frame
+      className={styles.stage}
+      controls={
+        <div className={styles.panel}>
+          <Scrubber genie={genie} />
+          <Group title="Readout" grow>
+            <Readout genie={genie} />
+          </Group>
+          <Group title="Playback">
+            <div className={styles.pair}>
+              <ControlButton onClick={() => genie.play(1)}>
+                Minimise
+              </ControlButton>
+              <ControlButton onClick={() => genie.play(0)}>
+                Restore
+              </ControlButton>
+            </div>
+            <Control
+              label="Speed"
+              options={SPEEDS}
+              value={genie.speed}
+              onChange={genie.setSpeed}
+            />
+          </Group>
+          <Group title="Display">
+            <div className={styles.pair}>
+              <ControlButton
+                aria-pressed={genie.funnel}
+                onClick={() => genie.setFunnel((value) => !value)}
+              >
+                Funnel
+              </ControlButton>
+              <ControlButton
+                aria-pressed={genie.wire}
+                onClick={() => genie.setWire((value) => !value)}
+              >
+                Mesh
+              </ControlButton>
+              <ControlButton
+                aria-pressed={genie.fade}
+                onClick={() => genie.setFade((value) => !value)}
+              >
+                Fade
+              </ControlButton>
+              <ControlButton
+                aria-pressed={genie.blur}
+                onClick={() => genie.setBlur((value) => !value)}
+              >
+                Blur
+              </ControlButton>
+            </div>
+          </Group>
+          <ControlButton disabled={!genie.moved} onClick={genie.reset}>
+            Reset
+          </ControlButton>
+        </div>
+      }
+    >
+      <GenieStage genie={genie} />
+    </Frame>
   );
 }

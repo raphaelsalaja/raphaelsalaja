@@ -13,6 +13,7 @@ import {
   useState,
 } from "react";
 import { Control, Controls } from "@/components/controls";
+import { Frame } from "@/components/frame";
 import styles from "./dialogs.module.css";
 import { SHUTTERS, type Shutter, shutterFraction } from "./motion";
 import { PAINTS, TECHNIQUES, type Technique } from "./streak";
@@ -57,38 +58,40 @@ export function Dialogs() {
   const shared = { blurRef: motion.ref, rate, onChange: reset };
 
   return (
-    <div className={base.lab}>
-      <div className={`${base.body} ${styles.stage}`}>
-        <div className={styles.triggers}>
-          <Modal {...shared} />
-          <Sheet {...shared} />
-          <Expand {...shared} />
-        </div>
-        <p ref={readout} className={base.readout} aria-live="off">
-          Peak streak 0px
-        </p>
+    <Frame
+      className={`${base.body} ${styles.stage}`}
+      controls={
+        <Controls>
+          <Control
+            label="Technique"
+            options={TECHNIQUES}
+            value={technique}
+            onChange={setTechnique}
+          />
+          <Control
+            label="Shutter"
+            options={SHUTTERS}
+            value={shutter}
+            onChange={setShutter}
+          />
+          <Control
+            label="Speed"
+            options={SPEEDS}
+            value={speed}
+            onChange={setSpeed}
+          />
+        </Controls>
+      }
+    >
+      <div className={styles.triggers}>
+        <Modal {...shared} />
+        <Sheet {...shared} />
+        <Expand {...shared} />
       </div>
-      <Controls>
-        <Control
-          label="Technique"
-          options={TECHNIQUES}
-          value={technique}
-          onChange={setTechnique}
-        />
-        <Control
-          label="Shutter"
-          options={SHUTTERS}
-          value={shutter}
-          onChange={setShutter}
-        />
-        <Control
-          label="Speed"
-          options={SPEEDS}
-          value={speed}
-          onChange={setSpeed}
-        />
-      </Controls>
-    </div>
+      <p ref={readout} className={base.readout} aria-live="off">
+        Peak streak 0px
+      </p>
+    </Frame>
   );
 }
 
@@ -98,7 +101,7 @@ type Shared = {
   onChange: () => void;
 };
 
-function Frame({
+function Example({
   label,
   triggerRef,
   trigger = styles.trigger,
@@ -152,23 +155,23 @@ function Body({ title, text }: { title: string; text: string }) {
 
 function Modal(props: Shared) {
   return (
-    <Frame label="Modal" popup={styles.modal} {...props}>
+    <Example label="Modal" popup={styles.modal} {...props}>
       <Body
         title="Delete Project"
         text="This removes the project and its 14 deployments. You can't undo it."
       />
-    </Frame>
+    </Example>
   );
 }
 
 function Sheet(props: Shared) {
   return (
-    <Frame label="Sheet" popup={styles.sheet} {...props}>
+    <Example label="Sheet" popup={styles.sheet} {...props}>
       <Body
         title="Share Link"
         text="Anyone with the link can view this file. Links expire after 30 days."
       />
-    </Frame>
+    </Example>
   );
 }
 
@@ -188,7 +191,7 @@ function Expand({ onChange, ...props }: Shared) {
   };
 
   return (
-    <Frame
+    <Example
       label="Expand"
       popup={styles.expand}
       style={from}
@@ -204,6 +207,6 @@ function Expand({ onChange, ...props }: Shared) {
         title="Summer 2026"
         text="148 photos from Lisbon and Porto, shared with 3 people."
       />
-    </Frame>
+    </Example>
   );
 }

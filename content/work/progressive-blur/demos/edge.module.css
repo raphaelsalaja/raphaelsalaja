@@ -1,6 +1,8 @@
 .stage {
   position: relative;
+  display: block;
   height: 420px;
+  min-height: 0;
 }
 
 .scroll {

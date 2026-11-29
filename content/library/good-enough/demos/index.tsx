@@ -18,7 +18,7 @@ export function ContactFigure() {
   return (
     <Figure
       title="Where Care Matters"
-      label="A line of decisions. Settings copy, the empty state and onboarding sit on the reversible side. Menu timing, the button press and type alignment sit on the side people feel on every use."
+      label="The three on the right are felt on every use."
       viewBox="0 6 480 122"
       labels={["Reversible, rarely felt", "Felt on every use"]}
     >
@@ -75,7 +75,7 @@ export function AddsUpFigure() {
   return (
     <Figure
       title="Small Errors Compound"
-      label="A dashed straight line shows where you meant to go. A solid line made of forty short segments starts on it, and each segment bends a tiny bit further down, until the end sits well below the dashed line."
+      label="Each of the forty bends a little further than the last."
       viewBox="0 16 480 116"
       labels={["One call", "Forty calls"]}
     >

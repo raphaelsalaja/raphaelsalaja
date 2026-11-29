@@ -3,6 +3,7 @@
 import { ProgressiveBlur } from "@web-kits/blur/react";
 import { type CSSProperties, useState } from "react";
 import { Control, Controls } from "@/components/controls";
+import { Frame } from "@/components/frame";
 import styles from "./edge.module.css";
 
 const KINDS = ["iOS 27", "Stacked", "One Blur"] as const;
@@ -73,35 +74,42 @@ export function Edge() {
   const [kind, setKind] = useState<Kind>("iOS 27");
 
   return (
-    <div>
-      <div className={styles.stage}>
-        <ul className={styles.scroll}>
-          {ALBUMS.map(([title, artist], i) => (
-            <li key={title} className={styles.row}>
-              <span
-                className={styles.art}
-                style={
-                  {
-                    "--from": HUES[i % HUES.length],
-                    "--to": HUES[(i + 2) % HUES.length],
-                  } as CSSProperties
-                }
-              />
-              <span className={styles.text}>
-                <span className={styles.title}>{title}</span>
-                <span className={styles.artist}>{artist}</span>
-              </span>
-            </li>
-          ))}
-        </ul>
-        {kind === "iOS 27" && <ProgressiveBlur className={styles.top} />}
-        {kind === "Stacked" && <Stacked className={styles.top} />}
-        {kind === "One Blur" && <OneBlur className={styles.top} />}
-        <p className={styles.bar}>Library</p>
-      </div>
-      <Controls>
-        <Control label="Blur" options={KINDS} value={kind} onChange={setKind} />
-      </Controls>
-    </div>
+    <Frame
+      className={styles.stage}
+      controls={
+        <Controls>
+          <Control
+            label="Blur"
+            options={KINDS}
+            value={kind}
+            onChange={setKind}
+          />
+        </Controls>
+      }
+    >
+      <ul className={styles.scroll}>
+        {ALBUMS.map(([title, artist], i) => (
+          <li key={title} className={styles.row}>
+            <span
+              className={styles.art}
+              style={
+                {
+                  "--from": HUES[i % HUES.length],
+                  "--to": HUES[(i + 2) % HUES.length],
+                } as CSSProperties
+              }
+            />
+            <span className={styles.text}>
+              <span className={styles.title}>{title}</span>
+              <span className={styles.artist}>{artist}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+      {kind === "iOS 27" && <ProgressiveBlur className={styles.top} />}
+      {kind === "Stacked" && <Stacked className={styles.top} />}
+      {kind === "One Blur" && <OneBlur className={styles.top} />}
+      <p className={styles.bar}>Library</p>
+    </Frame>
   );
 }

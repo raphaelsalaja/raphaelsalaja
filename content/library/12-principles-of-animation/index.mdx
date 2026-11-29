@@ -30,7 +30,7 @@ In an interface, a little squash and stretch makes an element feel like it's rea
 <Demo>
   <SquashStretch />
 </Demo>
-<sub>Family's Wallet Icon Picker.[^2] An icon is picked from the row, and the new one lands squashed wide and flat, then wobbles back into its shape.</sub>
+<sub>Family's Wallet Icon Picker.[^2] The new icon lands squashed, then settles into its shape.</sub>
 
 Here the wallet icon squashes and stretches as it changes, so it looks like it's turning into the new shape instead of being swapped for it.
 
@@ -85,7 +85,7 @@ In a list, that might mean each card arrives slightly after the one before it, s
 <Demo>
   <FollowThroughAndOverlappingAction />
 </Demo>
-<sub>Dia's Split Tabs.[^3] Hovering the browser window slides two panes in from the sides. Dragging it towards one pulls that pane closer and tints it blue, and letting go springs the window back to the centre.</sub>
+<sub>Dia's Split Tabs.[^3] Letting go springs the window back to the centre.</sub>
 
 This example uses springs, which carry some of their speed past the target and settle back. I wrote about them in [When to Use a Spring](/library/when-to-use-a-spring), and Apple's [Animate with Springs](https://developer.apple.com/videos/play/wwdc2023/10158) talk from WWDC23 is a good place to start.[^4]
 
@@ -110,7 +110,7 @@ The curve matters. I'd use `ease-out` for things entering the screen (they arriv
 Living things rarely move in straight lines: an arm swings in an arc, and a thrown ball curves. A gentle curve in an interface makes movement feel less mechanical for the same reason.
 
 <Video src="/media/library/12-principles-of-animation/arcs.mp4" />
-<sub>Apple's Dynamic Island.[^6] A music player is swiped away and curves up into the island, then grows back out of it to fill the screen.</sub>
+<sub>Apple's Dynamic Island.[^6] It curves up into the island, then back out to fill the screen.</sub>
 
 Arcs are harder to use in everyday UI, where most things move along one axis, so they fit better in bigger moments, like bringing something forward on a landing page. They take a lot of experimenting to get right.
 
@@ -159,7 +159,7 @@ In an interface, that usually means shadows, layering and a little perspective, 
 <Demo>
   <SolidDrawing />
 </Demo>
-<sub>Linear Orbit.[^7] A dot orbits a spinning dashed ring in 3D until Pause is pressed, then the ring closes, the centre fills orange and the dot drifts to rest in front, turning purple.</sub>
+<sub>Linear Orbit.[^7] After Pause, the dot drifts to rest in front.</sub>
 
 3D transforms in CSS need `perspective`, which controls how far the object is from the viewer, and without it a rotation looks flat. This example uses it.
 
@@ -172,7 +172,7 @@ Appeal is whether people like looking at something and using it, and it's the ga
 <Demo>
   <Appeal />
 </Demo>
-<sub>A few people making nice things on the web.[^8] Their clips sit in a stack, and each scroll blurs the front one away and brings the next one forward.</sub>
+<sub>A few people making nice things on the web.[^8] Each scroll brings the next clip forward.</sub>
 
 The products people keep going back to usually come down to a lot of small things: details someone cared about, interactions that are still fun the tenth time and a product that seems to know what they want next. Most of that is the other eleven principles done well.
 

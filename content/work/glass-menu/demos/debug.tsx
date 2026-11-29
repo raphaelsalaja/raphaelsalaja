@@ -11,6 +11,7 @@ import {
   useState,
 } from "react";
 import { Control, ControlButton } from "@/components/controls";
+import { Frame } from "@/components/frame";
 import lab from "@/content/work/genie/demos/debug.module.css";
 import { SPEED, SPEEDS, type Speed } from "@/content/work/genie/demos/shared";
 import styles from "./debug.module.css";
@@ -339,45 +340,47 @@ function Group({
 export function MorphDebug() {
   const morph = useMorphLab();
   return (
-    <div className={lab.lab}>
-      <div className={`${lab.stageColumn} ${styles.column}`}>
-        <Stage lab={morph} />
-        <Scrubber lab={morph} />
-      </div>
-      <div className={lab.panel}>
-        <Group title="Readout" grow>
-          <Readout lab={morph} />
-        </Group>
-        <Group title="Playback">
-          <Control
-            label="Run"
-            options={DIRECTIONS}
-            value={morph.direction}
-            onChange={morph.setDirection}
-          />
-          <Control
-            label="Speed"
-            options={SPEEDS}
-            value={morph.speed}
-            onChange={morph.setSpeed}
-          />
-        </Group>
-        <Group title="Display">
-          <Control
-            label="Field"
-            options={TOGGLE}
-            value={morph.field ? "On" : "Off"}
-            onChange={(next) => morph.setField(next === "On")}
-          />
-          <Control
-            label="Shapes"
-            options={TOGGLE}
-            value={morph.shapes ? "On" : "Off"}
-            onChange={(next) => morph.setShapes(next === "On")}
-          />
-        </Group>
-        <ControlButton onClick={morph.play}>Play</ControlButton>
-      </div>
-    </div>
+    <Frame
+      className={lab.stage}
+      controls={
+        <div className={lab.panel}>
+          <Scrubber lab={morph} />
+          <Group title="Readout" grow>
+            <Readout lab={morph} />
+          </Group>
+          <Group title="Playback">
+            <Control
+              label="Run"
+              options={DIRECTIONS}
+              value={morph.direction}
+              onChange={morph.setDirection}
+            />
+            <Control
+              label="Speed"
+              options={SPEEDS}
+              value={morph.speed}
+              onChange={morph.setSpeed}
+            />
+          </Group>
+          <Group title="Display">
+            <Control
+              label="Field"
+              options={TOGGLE}
+              value={morph.field ? "On" : "Off"}
+              onChange={(next) => morph.setField(next === "On")}
+            />
+            <Control
+              label="Shapes"
+              options={TOGGLE}
+              value={morph.shapes ? "On" : "Off"}
+              onChange={(next) => morph.setShapes(next === "On")}
+            />
+          </Group>
+          <ControlButton onClick={morph.play}>Play</ControlButton>
+        </div>
+      }
+    >
+      <Stage lab={morph} />
+    </Frame>
   );
 }

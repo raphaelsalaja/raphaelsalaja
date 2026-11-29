@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Control, Controls } from "@/components/controls";
+import { Frame } from "@/components/frame";
 import {
   PEAK,
   RATES,
@@ -321,60 +322,63 @@ export function Shader() {
   });
 
   return (
-    <div className={styles.lab}>
-      <div ref={stage} className={`${styles.body} ${styles.shader}`}>
-        <div className={styles.lanes}>
-          <div className={styles.lane}>
-            <span className={styles.laneName}>WebGL</span>
-            <div className={styles.shaderTrack}>
-              <canvas
-                ref={canvas}
-                className={styles.canvas}
-                content="drawable"
-                aria-hidden
-              >
-                <div ref={element} className={styles.drawable} drawable="">
-                  <Shape />
-                </div>
-              </canvas>
-            </div>
-          </div>
-          <div className={styles.lane}>
-            <span className={styles.laneName}>Blur</span>
-            <div className={styles.shaderTrack}>
-              <div
-                ref={blur}
-                className={styles.mover}
-                style={{ width: SIZE, height: SIZE }}
-              >
+    <Frame
+      ref={stage}
+      className={`${styles.body} ${styles.shader}`}
+      controls={
+        <Controls>
+          <Control
+            label="Speed"
+            options={RATES}
+            value={rate}
+            onChange={setRate}
+          />
+          <Control
+            label="Shutter"
+            options={SHUTTERS}
+            value={shutter}
+            onChange={setShutter}
+          />
+        </Controls>
+      }
+    >
+      <div className={styles.lanes}>
+        <div className={styles.lane}>
+          <span className={styles.laneName}>WebGL</span>
+          <div className={styles.shaderTrack}>
+            <canvas
+              ref={canvas}
+              className={styles.canvas}
+              content="drawable"
+              aria-hidden
+            >
+              <div ref={element} className={styles.drawable} drawable="">
                 <Shape />
               </div>
+            </canvas>
+          </div>
+        </div>
+        <div className={styles.lane}>
+          <span className={styles.laneName}>Blur</span>
+          <div className={styles.shaderTrack}>
+            <div
+              ref={blur}
+              className={styles.mover}
+              style={{ width: SIZE, height: SIZE }}
+            >
+              <Shape />
             </div>
           </div>
         </div>
-        {supported === false && (
-          <div className={styles.unsupported}>
-            <p className={styles.unsupportedTitle}>Browser Not Supported</p>
-            <p className={styles.unsupportedText}>
-              HTML-in-Canvas needs Chrome 157 or later.
-            </p>
-          </div>
-        )}
       </div>
-      <Controls>
-        <Control
-          label="Speed"
-          options={RATES}
-          value={rate}
-          onChange={setRate}
-        />
-        <Control
-          label="Shutter"
-          options={SHUTTERS}
-          value={shutter}
-          onChange={setShutter}
-        />
-      </Controls>
-    </div>
+      {supported === false && (
+        <div className={styles.unsupported}>
+          <p className={styles.unsupportedTitle}>Browser Not Supported</p>
+          <p className={styles.unsupportedText}>
+            HTML-in-Canvas needs Chrome 157 or later.
+          </p>
+        </div>
+      )}
+    </Frame>
   );
 }

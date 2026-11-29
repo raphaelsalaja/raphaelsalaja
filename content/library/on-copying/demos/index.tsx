@@ -98,7 +98,7 @@ export function LayersFigure() {
   return (
     <Chart
       title="Interface Layers"
-      aria-label="An interface drawn as four stacked layers. From above you only see the top one, radius and shadow. Pulled apart, it shows spacing, type and timing underneath."
+      aria-label="The stack pulls apart, then closes up again."
     >
       <svg
         className={figure.svg}
@@ -166,7 +166,7 @@ export function FramesFigure() {
   return (
     <Figure
       title="Menu Opening Frames"
-      label="Eight frames of a menu opening, about 117 milliseconds at 60 frames a second. It grows from the button that opened it, the shadow arrives on the fourth frame, and the content appears on the sixth."
+      label="The shadow arrives on the fourth frame and the content on the sixth, about 117 milliseconds in."
       viewBox="0 20 480 96"
       labels={["0 ms", "117 ms"]}
     >

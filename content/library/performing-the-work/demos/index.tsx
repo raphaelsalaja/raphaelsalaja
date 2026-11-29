@@ -102,7 +102,7 @@ export function StatesFigure() {
   return (
     <Figure
       title="List States"
-      label="Six states of the same list: empty, loading, error, one item, three items and forty items. Only the three item state is framed, as the one that gets posted."
+      label="The other five sit outside the frame."
       viewBox="0 0 480 136"
     >
       {states.map(({ name, draw }, i) => {
@@ -177,7 +177,7 @@ export function SlideFigure() {
   return (
     <Figure
       title="The Slide"
-      label="A line that steps down five times: share what you made, pick what will post well, build what posted well, stretch it for the clip, and finally the feed is the client."
+      label="Five steps down, and the last one is the feed."
       viewBox="0 12 480 160"
     >
       <path
@@ -216,7 +216,7 @@ export function LoopFigure() {
   return (
     <Figure
       title="Waiting Across a Day"
-      label="Two rows of ten uses across a day. Each use is a block as wide as the animation. At 600 milliseconds, the blocks add up to six seconds of waiting. At 200 milliseconds, two seconds."
+      label="Ten uses comes to six seconds at 600ms, and two at 200ms."
       viewBox="0 14 480 114"
       labels={["First use", "Tenth use"]}
     >

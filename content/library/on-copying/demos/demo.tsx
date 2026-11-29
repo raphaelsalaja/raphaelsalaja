@@ -3,6 +3,7 @@
 import { animate, motion, useMotionValue } from "motion/react";
 import { useRef, useState } from "react";
 import { Control, ControlButton, Controls } from "@/components/controls";
+import { Frame } from "@/components/frame";
 import styles from "./demo.module.css";
 
 const DISTANCE = 256;
@@ -40,49 +41,51 @@ export function MatchDemo() {
     Number.parseFloat(bounce) === REFERENCE.bounce;
 
   return (
-    <div className={styles.demo}>
-      <div className={styles.stage}>
-        <div className={styles.track}>
-          <motion.span className={styles.reference} style={{ x: reference }} />
-          <motion.span className={styles.copy} style={{ x: copy }} />
-        </div>
-        <div className={styles.legend}>
-          <span className={styles.key}>
-            <span className={styles.swatch} data-kind="reference" />
-            Reference
-          </span>
-          <span className={styles.key}>
-            <span className={styles.swatch} data-kind="copy" />
-            Your copy
-          </span>
-          <span className={styles.status} data-matched={matched || undefined}>
-            {matched ? "Matched" : "Not yet"}
-          </span>
-        </div>
+    <Frame
+      className={styles.stage}
+      controls={
+        <Controls>
+          <Control
+            label="Duration"
+            options={durations}
+            value={duration}
+            onChange={(value) => {
+              setDuration(value);
+              play(value, bounce);
+            }}
+          />
+          <Control
+            label="Bounce"
+            options={bounces}
+            value={bounce}
+            onChange={(value) => {
+              setBounce(value);
+              play(duration, value);
+            }}
+          />
+          <ControlButton onClick={() => play(duration, bounce)}>
+            Play
+          </ControlButton>
+        </Controls>
+      }
+    >
+      <div className={styles.track}>
+        <motion.span className={styles.reference} style={{ x: reference }} />
+        <motion.span className={styles.copy} style={{ x: copy }} />
       </div>
-      <Controls>
-        <Control
-          label="Duration"
-          options={durations}
-          value={duration}
-          onChange={(value) => {
-            setDuration(value);
-            play(value, bounce);
-          }}
-        />
-        <Control
-          label="Bounce"
-          options={bounces}
-          value={bounce}
-          onChange={(value) => {
-            setBounce(value);
-            play(duration, value);
-          }}
-        />
-        <ControlButton onClick={() => play(duration, bounce)}>
-          Play
-        </ControlButton>
-      </Controls>
-    </div>
+      <div className={styles.legend}>
+        <span className={styles.key}>
+          <span className={styles.swatch} data-kind="reference" />
+          Reference
+        </span>
+        <span className={styles.key}>
+          <span className={styles.swatch} data-kind="copy" />
+          Your copy
+        </span>
+        <span className={styles.status} data-matched={matched || undefined}>
+          {matched ? "Matched" : "Not yet"}
+        </span>
+      </div>
+    </Frame>
   );
 }

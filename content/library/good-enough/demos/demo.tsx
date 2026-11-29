@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Frame } from "@/components/frame";
 import { useLater } from "@/components/writing/use-later";
 import styles from "./demo.module.css";
 
@@ -42,10 +43,10 @@ function Counter({ finished }: { finished: boolean }) {
 
 export function PressDemo() {
   return (
-    <div className={styles.stage}>
+    <Frame className={styles.stage}>
       <Counter finished={false} />
       <div className={styles.divider} />
       <Counter finished />
-    </div>
+    </Frame>
   );
 }

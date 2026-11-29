@@ -95,7 +95,7 @@ Interpolating looks close, but on a full-size iPhone the port puts it up to 16 p
 
 On the recorded open the port's card frame is off by 0.041% of the move on average, and 0.18% on its worst frame. The close is off by 0.032% and the corner radius by 0.38 points.
 
-<Demo wide>
+<Demo>
   <AppLab />
 </Demo>
 <sub>Safari's open on the 402 × 874 point iPhone I recorded it on, scrubbed by time, and tapping another icon opens it. The orange dots are the port's vertices and the red rings are SpringBoard's from the nearest recorded frame.</sub>
@@ -104,7 +104,7 @@ On the recorded open the port's card frame is off by 0.041% of the move on avera
 
 The macOS minimise has [its own post](/work/genie). In short, the Dock works out a mesh for every frame, with the window's sides bending along two cosines towards its slot and then sliding down between them, linearly over half a second. My port runs the Dock's own function and matches a recording to within 3 pixels.
 
-<Demo wide>
+<Demo>
   <GenieDebug />
 </Demo>
 <sub>Drag the window or the target to turn the funnel, tap either to minimise or restore, and switch off Fade and Blur, my own additions, to see what the Dock really does.</sub>

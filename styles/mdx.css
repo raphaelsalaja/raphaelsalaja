@@ -64,27 +64,12 @@ article {
     box-shadow: 0 0 0 1px var(--border-primary);
   }
 
+  /* Every demo brings its own frame, so the slot only places it. */
   [data-demo] {
     display: flex;
-    align-items: center;
-    justify-content: center;
+    flex-direction: column;
+    gap: 8px;
     width: 100%;
-    min-height: 384px;
-    overflow: hidden;
-    background: var(--background-primary);
-    border-radius: 12px;
-    box-shadow: 0 0 0 1px var(--border-secondary);
-  }
-
-  /* Wide demos are labs: the stage carries its own frame, as in a showcase. */
-  [data-demo][data-wide] {
-    width: auto;
-    min-height: 0;
-    margin-inline: calc((100% - min(960px, 100vw - 48px)) / 2);
-    overflow: visible;
-    background: none;
-    border-radius: 0;
-    box-shadow: none;
   }
 
   > video,

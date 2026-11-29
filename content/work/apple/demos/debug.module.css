@@ -6,9 +6,6 @@
   place-items: center;
   height: calc(874px * var(--scale) + 48px);
   overflow: hidden;
-  background: var(--background-primary);
-  border-radius: 10px;
-  box-shadow: 0 0 0 1px var(--border-primary);
 }
 
 .phoneBox {

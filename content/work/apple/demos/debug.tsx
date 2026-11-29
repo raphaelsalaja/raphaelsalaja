@@ -26,6 +26,7 @@ import {
   useState,
 } from "react";
 import { Control, ControlButton } from "@/components/controls";
+import { Frame } from "@/components/frame";
 import lab from "@/content/work/genie/demos/debug.module.css";
 import {
   SPEED,
@@ -572,65 +573,67 @@ export function AppLab() {
   const lines = useMemo(() => appLines(g, direction), [app, direction]);
 
   return (
-    <div className={lab.lab} data-demo-id="apple-debug-app">
-      <div className={lab.stageColumn}>
-        <div className={styles.stage}>
-          <AppStage
-            app={app}
-            direction={direction}
-            time={time}
-            display={display}
-            onTap={(index) => {
-              setApp(index);
-              timeline.play("in");
-            }}
-            onClose={() => timeline.play("out")}
-          />
-        </div>
-        <Scrubber time={time} length={length} onChange={timeline.scrub} />
-      </div>
-      <div className={lab.panel}>
-        <Group title="Readout">
-          <div className={lab.readout}>
-            <Chart lines={lines} length={length} time={time} />
-            <Stats stats={appStats(APPS[app], direction, time, display)} />
-          </div>
-        </Group>
-        <Group title="Playback">
-          <div className={lab.pair}>
-            <ControlButton onClick={() => timeline.play("in")}>
-              Open
-            </ControlButton>
-            <ControlButton onClick={() => timeline.play("out")}>
-              Close
-            </ControlButton>
-          </div>
-          <Control
-            label="Speed"
-            options={SPEEDS}
-            value={timeline.speed}
-            onChange={timeline.setSpeed}
-          />
-        </Group>
-        <Group title="Display">
-          <div className={styles.choices}>
-            {DISPLAYS.map((name) => (
-              <ControlButton
-                key={name}
-                aria-pressed={display[name]}
-                onClick={() =>
-                  setDisplay((current) => ({
-                    ...current,
-                    [name]: !current[name],
-                  }))
-                }
-              >
-                {name}
+    <Frame
+      className={lab.stage}
+      controls={
+        <div className={lab.panel}>
+          <Scrubber time={time} length={length} onChange={timeline.scrub} />
+          <Group title="Readout">
+            <div className={lab.readout}>
+              <Chart lines={lines} length={length} time={time} />
+              <Stats stats={appStats(APPS[app], direction, time, display)} />
+            </div>
+          </Group>
+          <Group title="Playback">
+            <div className={lab.pair}>
+              <ControlButton onClick={() => timeline.play("in")}>
+                Open
               </ControlButton>
-            ))}
-          </div>
-        </Group>
+              <ControlButton onClick={() => timeline.play("out")}>
+                Close
+              </ControlButton>
+            </div>
+            <Control
+              label="Speed"
+              options={SPEEDS}
+              value={timeline.speed}
+              onChange={timeline.setSpeed}
+            />
+          </Group>
+          <Group title="Display">
+            <div className={styles.choices}>
+              {DISPLAYS.map((name) => (
+                <ControlButton
+                  key={name}
+                  aria-pressed={display[name]}
+                  onClick={() =>
+                    setDisplay((current) => ({
+                      ...current,
+                      [name]: !current[name],
+                    }))
+                  }
+                >
+                  {name}
+                </ControlButton>
+              ))}
+            </div>
+          </Group>
+        </div>
+      }
+    >
+      <div className={styles.stage}>
+        <AppStage
+          app={app}
+          direction={direction}
+          time={time}
+          display={display}
+          onTap={(index) => {
+            setApp(index);
+            timeline.play("in");
+          }}
+          onClose={() => timeline.play("out")}
+        />
       </div>
-    </div>
+    </Frame>
   );
 }

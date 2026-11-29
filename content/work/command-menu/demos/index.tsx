@@ -10,6 +10,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { Frame } from "@/components/frame";
 import {
   Avatar,
   Dot,
@@ -68,7 +69,7 @@ type Item = {
   action: Action;
 };
 
-type Frame = { page: PageId; query: string; focus: number };
+type Step = { page: PageId; query: string; focus: number };
 
 type Row =
   | { type: "header"; id: string; group: string }
@@ -502,7 +503,7 @@ export function CommandMenu() {
     INITIAL_ISSUES[0].id,
   );
   const [notice, setNotice] = useState<string | null>(null);
-  const [stack, setStack] = useState<Frame[]>([
+  const [stack, setStack] = useState<Step[]>([
     { page: "root", query: "", focus: 0 },
   ]);
 
@@ -586,7 +587,7 @@ export function CommandMenu() {
     dipTimer.current = setTimeout(() => setDip(false), 80);
   }
 
-  function patchFrame(patch: Partial<Frame>) {
+  function patchStep(patch: Partial<Step>) {
     setStack((current) => {
       const next = current.slice();
       next[next.length - 1] = { ...next[next.length - 1], ...patch };
@@ -600,7 +601,7 @@ export function CommandMenu() {
     const atEdge =
       (direction < 0 && focus === 0) || (direction > 0 && focus === count - 1);
     if (repeat && atEdge) return;
-    patchFrame({ focus: (focus + direction + count) % count });
+    patchStep({ focus: (focus + direction + count) % count });
   }
 
   function back() {
@@ -754,28 +755,28 @@ export function CommandMenu() {
     switch (event.key) {
       case "ArrowDown":
         event.preventDefault();
-        if (event.metaKey || event.altKey) patchFrame({ focus: last });
+        if (event.metaKey || event.altKey) patchStep({ focus: last });
         else move(1, event.repeat);
         return;
       case "ArrowUp":
         event.preventDefault();
-        if (event.metaKey || event.altKey) patchFrame({ focus: 0 });
+        if (event.metaKey || event.altKey) patchStep({ focus: 0 });
         else move(-1, event.repeat);
         return;
       case "Home":
         event.preventDefault();
-        patchFrame({ focus: 0 });
+        patchStep({ focus: 0 });
         return;
       case "End":
         event.preventDefault();
-        patchFrame({ focus: last });
+        patchStep({ focus: last });
         return;
       case "PageUp":
       case "PageDown": {
         event.preventDefault();
         const page = Math.floor((SIZE.cap - SIZE.input) / SIZE.item);
         const step = event.key === "PageUp" ? -page : page;
-        patchFrame({ focus: Math.min(last, Math.max(0, focus + step)) });
+        patchStep({ focus: Math.min(last, Math.max(0, focus + step)) });
         return;
       }
       case "ArrowLeft":
@@ -820,199 +821,203 @@ export function CommandMenu() {
   }
 
   return (
-    <div className={styles.stage} data-open={open ? "true" : "false"}>
-      {open ? (
-        <button
-          type="button"
-          className={styles.backdrop}
-          aria-label="Close command menu"
-          tabIndex={-1}
-          onClick={() => close()}
-        />
-      ) : null}
-      <AnimatePresence>
+    <Frame>
+      <div className={styles.stage} data-open={open ? "true" : "false"}>
         {open ? (
-          <motion.div
-            key="menu"
-            className={styles.menu}
-            role="dialog"
-            aria-label="Command menu"
-            aria-modal="true"
-            initial={
-              skipEnter.current ? false : { opacity: 0, scale: 0.98, height }
-            }
-            animate={{ opacity: 1, scale: dip ? 0.98 : 1, height }}
-            exit={{
-              opacity: 0,
-              scale: 0.96,
-              transition: reduce
-                ? { duration: 0 }
-                : { type: "spring", stiffness: 2500, damping: 100 },
-            }}
-            transition={{
-              height: reduce
-                ? { duration: 0 }
-                : { type: "spring", stiffness: 20000, damping: 500 },
-              scale: dip
-                ? { duration: reduce ? 0 : 0.08 }
-                : { type: "spring", stiffness: 1500, damping: 100 },
-              opacity: { type: "spring", stiffness: 1500, damping: 100 },
-            }}
-          >
-            {issue ? (
-              <div className={styles.title}>
-                <div className={styles.chip}>
-                  <span className={styles.chipId}>{issue.id}</span>{" "}
-                  {issue.title}
+          <button
+            type="button"
+            className={styles.backdrop}
+            aria-label="Close command menu"
+            tabIndex={-1}
+            onClick={() => close()}
+          />
+        ) : null}
+        <AnimatePresence>
+          {open ? (
+            <motion.div
+              key="menu"
+              className={styles.menu}
+              role="dialog"
+              aria-label="Command menu"
+              aria-modal="true"
+              initial={
+                skipEnter.current ? false : { opacity: 0, scale: 0.98, height }
+              }
+              animate={{ opacity: 1, scale: dip ? 0.98 : 1, height }}
+              exit={{
+                opacity: 0,
+                scale: 0.96,
+                transition: reduce
+                  ? { duration: 0 }
+                  : { type: "spring", stiffness: 2500, damping: 100 },
+              }}
+              transition={{
+                height: reduce
+                  ? { duration: 0 }
+                  : { type: "spring", stiffness: 20000, damping: 500 },
+                scale: dip
+                  ? { duration: reduce ? 0 : 0.08 }
+                  : { type: "spring", stiffness: 1500, damping: 100 },
+                opacity: { type: "spring", stiffness: 1500, damping: 100 },
+              }}
+            >
+              {issue ? (
+                <div className={styles.title}>
+                  <div className={styles.chip}>
+                    <span className={styles.chipId}>{issue.id}</span>{" "}
+                    {issue.title}
+                  </div>
                 </div>
-              </div>
-            ) : null}
-            <label className={styles.field}>
-              <span className="sr-only">{placeholder(frame.page, issue)}</span>
-              <input
-                ref={inputRef}
-                className={styles.input}
-                type="search"
-                role="combobox"
-                aria-expanded="true"
-                aria-controls={`${baseId}-list`}
-                aria-activedescendant={
-                  active ? `${baseId}-${active.id}` : undefined
-                }
-                aria-autocomplete="list"
-                autoCapitalize="off"
-                autoComplete="off"
-                autoCorrect="off"
-                spellCheck={false}
-                placeholder={placeholder(frame.page, issue)}
-                value={frame.query}
-                onChange={(event) =>
-                  patchFrame({ query: event.target.value, focus: 0 })
-                }
-                onKeyDown={onKeyDown}
-              />
-            </label>
-            {view.rows.length > 0 ? (
-              <div
-                ref={listRef}
-                id={`${baseId}-list`}
-                className={styles.list}
-                role="listbox"
-                aria-multiselectable={frame.page === "labels" || undefined}
-              >
-                {view.rows.map((row) => {
-                  if (row.type === "header") {
-                    return (
-                      <div
-                        key={row.id}
-                        className={styles.header}
-                        role="presentation"
-                      >
-                        {row.group === ISSUE_GROUP && issue ? (
-                          <>
-                            <span className={styles.chipId}>{issue.id}</span>
-                            &nbsp;{issue.title}
-                          </>
-                        ) : (
-                          row.group
-                        )}
-                      </div>
-                    );
+              ) : null}
+              <label className={styles.field}>
+                <span className="sr-only">
+                  {placeholder(frame.page, issue)}
+                </span>
+                <input
+                  ref={inputRef}
+                  className={styles.input}
+                  type="search"
+                  role="combobox"
+                  aria-expanded="true"
+                  aria-controls={`${baseId}-list`}
+                  aria-activedescendant={
+                    active ? `${baseId}-${active.id}` : undefined
                   }
-                  if (row.type === "empty") {
-                    return (
-                      <div key="empty" className={styles.empty}>
-                        {row.text}
-                      </div>
-                    );
+                  aria-autocomplete="list"
+                  autoCapitalize="off"
+                  autoComplete="off"
+                  autoCorrect="off"
+                  spellCheck={false}
+                  placeholder={placeholder(frame.page, issue)}
+                  value={frame.query}
+                  onChange={(event) =>
+                    patchStep({ query: event.target.value, focus: 0 })
                   }
-                  const item = row.item;
-                  const focused = row.index === focus;
-                  return (
-                    <button
-                      key={item.id}
-                      id={`${baseId}-${item.id}`}
-                      ref={focused ? activeRef : undefined}
-                      type="button"
-                      className={styles.item}
-                      role="option"
-                      tabIndex={-1}
-                      aria-selected={item.selected ?? false}
-                      data-focused={focused ? "true" : undefined}
-                      onMouseDown={(event) => event.preventDefault()}
-                      onMouseMove={() => {
-                        if (!focused) patchFrame({ focus: row.index });
-                      }}
-                      onClick={() => select(item)}
-                    >
-                      {item.multi ? (
-                        <span
-                          className={styles.checkbox}
-                          data-checked={item.selected ? "true" : undefined}
+                  onKeyDown={onKeyDown}
+                />
+              </label>
+              {view.rows.length > 0 ? (
+                <div
+                  ref={listRef}
+                  id={`${baseId}-list`}
+                  className={styles.list}
+                  role="listbox"
+                  aria-multiselectable={frame.page === "labels" || undefined}
+                >
+                  {view.rows.map((row) => {
+                    if (row.type === "header") {
+                      return (
+                        <div
+                          key={row.id}
+                          className={styles.header}
+                          role="presentation"
                         >
-                          {item.selected ? <Icons.check /> : null}
-                        </span>
-                      ) : null}
-                      {item.icon ? (
-                        <span className={styles.icon}>{item.icon}</span>
-                      ) : null}
-                      <span className={styles.labels}>
-                        {item.parent ? (
-                          <span className={styles.parent}>
-                            {item.parent}
-                            <svg
-                              width="12"
-                              height="12"
-                              viewBox="0 0 12 12"
-                              aria-hidden="true"
-                            >
-                              <path
-                                d="M4.5 3 7.5 6l-3 3"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="1.25"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                              />
-                            </svg>
+                          {row.group === ISSUE_GROUP && issue ? (
+                            <>
+                              <span className={styles.chipId}>{issue.id}</span>
+                              &nbsp;{issue.title}
+                            </>
+                          ) : (
+                            row.group
+                          )}
+                        </div>
+                      );
+                    }
+                    if (row.type === "empty") {
+                      return (
+                        <div key="empty" className={styles.empty}>
+                          {row.text}
+                        </div>
+                      );
+                    }
+                    const item = row.item;
+                    const focused = row.index === focus;
+                    return (
+                      <button
+                        key={item.id}
+                        id={`${baseId}-${item.id}`}
+                        ref={focused ? activeRef : undefined}
+                        type="button"
+                        className={styles.item}
+                        role="option"
+                        tabIndex={-1}
+                        aria-selected={item.selected ?? false}
+                        data-focused={focused ? "true" : undefined}
+                        onMouseDown={(event) => event.preventDefault()}
+                        onMouseMove={() => {
+                          if (!focused) patchStep({ focus: row.index });
+                        }}
+                        onClick={() => select(item)}
+                      >
+                        {item.multi ? (
+                          <span
+                            className={styles.checkbox}
+                            data-checked={item.selected ? "true" : undefined}
+                          >
+                            {item.selected ? <Icons.check /> : null}
                           </span>
                         ) : null}
-                        <span className={styles.label}>{item.label}</span>
-                        {item.detail ? (
-                          <span className={styles.detail}>{item.detail}</span>
+                        {item.icon ? (
+                          <span className={styles.icon}>{item.icon}</span>
                         ) : null}
-                      </span>
-                      {item.selected && !item.multi ? (
-                        <span className={styles.selected}>
-                          <Icons.check />
+                        <span className={styles.labels}>
+                          {item.parent ? (
+                            <span className={styles.parent}>
+                              {item.parent}
+                              <svg
+                                width="12"
+                                height="12"
+                                viewBox="0 0 12 12"
+                                aria-hidden="true"
+                              >
+                                <path
+                                  d="M4.5 3 7.5 6l-3 3"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  strokeWidth="1.25"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                />
+                              </svg>
+                            </span>
+                          ) : null}
+                          <span className={styles.label}>{item.label}</span>
+                          {item.detail ? (
+                            <span className={styles.detail}>{item.detail}</span>
+                          ) : null}
                         </span>
-                      ) : null}
-                      {showNumbers && item.num !== undefined ? (
-                        <Keys shortcut={{ keys: [String(item.num)] }} />
-                      ) : item.shortcut ? (
-                        <Keys shortcut={item.shortcut} />
-                      ) : null}
-                    </button>
-                  );
-                })}
-              </div>
-            ) : null}
-          </motion.div>
-        ) : (
-          <button
-            key="reopen"
-            type="button"
-            className={styles.reopen}
-            onClick={() => {
-              setStack([{ page: "root", query: "", focus: 0 }]);
-              setOpen(true);
-            }}
-          >
-            <span>{notice ?? "Command menu"}</span>
-            <Keys shortcut={{ keys: ["k"], mod: true }} />
-          </button>
-        )}
-      </AnimatePresence>
-    </div>
+                        {item.selected && !item.multi ? (
+                          <span className={styles.selected}>
+                            <Icons.check />
+                          </span>
+                        ) : null}
+                        {showNumbers && item.num !== undefined ? (
+                          <Keys shortcut={{ keys: [String(item.num)] }} />
+                        ) : item.shortcut ? (
+                          <Keys shortcut={item.shortcut} />
+                        ) : null}
+                      </button>
+                    );
+                  })}
+                </div>
+              ) : null}
+            </motion.div>
+          ) : (
+            <button
+              key="reopen"
+              type="button"
+              className={styles.reopen}
+              onClick={() => {
+                setStack([{ page: "root", query: "", focus: 0 }]);
+                setOpen(true);
+              }}
+            >
+              <span>{notice ?? "Command menu"}</span>
+              <Keys shortcut={{ keys: ["k"], mod: true }} />
+            </button>
+          )}
+        </AnimatePresence>
+      </div>
+    </Frame>
   );
 }

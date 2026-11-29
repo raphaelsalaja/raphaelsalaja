@@ -39,7 +39,7 @@ export function DriftFigure() {
   return (
     <Figure
       title="Drift Toward Attention"
-      label="Two fields of the same fourteen dots. On the left, each one sits somewhere different. On the right, they have all drifted toward a single point that already has attention, leaving the rest of the field empty."
+      label="Fourteen dots, spread out, then gathered on the one point that already has attention."
       viewBox="0 25 480 135"
     >
       {dots.map(({ from: [x, y] }) => (
@@ -109,7 +109,7 @@ export function ForkFigure() {
   return (
     <Figure
       title="Two Motives"
-      label="A question, why am I making this, splits into two paths. Because I care about it leads to richer ideas. Because it might get noticed leads to more posturing."
+      label="The path for getting noticed stays faint, and ends at more posturing."
       viewBox="0 16 480 136"
     >
       <text className={figure.text} x={24} y={ROOT.y + 3}>

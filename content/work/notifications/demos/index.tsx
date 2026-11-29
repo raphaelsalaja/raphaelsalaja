@@ -13,6 +13,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { Frame } from "@/components/frame";
 import { Glyph, type Kind } from "./glyphs";
 import styles from "./styles.module.css";
 import { type Pattern, useTint } from "./tint";
@@ -165,37 +166,39 @@ export function Notifications() {
   }
 
   return (
-    <div ref={stage} className={styles.stage}>
-      {inView && (
-        <ul className={styles.list} aria-label="Notifications">
-          <AnimatePresence mode="popLayout">
-            {visible.map((notice, index) => (
-              <Card
-                key={`${notice.kind}-${round}`}
-                notice={notice}
-                index={index}
-                onDismiss={dismiss}
-              />
-            ))}
-          </AnimatePresence>
-        </ul>
-      )}
-      <AnimatePresence>
-        {inView && visible.length === 0 && (
-          <motion.button
-            key="replay"
-            type="button"
-            className={styles.replay}
-            onClick={replay}
-            initial={{ opacity: 0, scale: 0.96, filter: "blur(4px)" }}
-            animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-            exit={{ opacity: 0, scale: 0.96, filter: "blur(4px)" }}
-            transition={{ duration: 0.2, delay: 0.15 }}
-          >
-            Replay
-          </motion.button>
+    <Frame>
+      <div ref={stage} className={styles.stage}>
+        {inView && (
+          <ul className={styles.list} aria-label="Notifications">
+            <AnimatePresence mode="popLayout">
+              {visible.map((notice, index) => (
+                <Card
+                  key={`${notice.kind}-${round}`}
+                  notice={notice}
+                  index={index}
+                  onDismiss={dismiss}
+                />
+              ))}
+            </AnimatePresence>
+          </ul>
         )}
-      </AnimatePresence>
-    </div>
+        <AnimatePresence>
+          {inView && visible.length === 0 && (
+            <motion.button
+              key="replay"
+              type="button"
+              className={styles.replay}
+              onClick={replay}
+              initial={{ opacity: 0, scale: 0.96, filter: "blur(4px)" }}
+              animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+              exit={{ opacity: 0, scale: 0.96, filter: "blur(4px)" }}
+              transition={{ duration: 0.2, delay: 0.15 }}
+            >
+              Replay
+            </motion.button>
+          )}
+        </AnimatePresence>
+      </div>
+    </Frame>
   );
 }

@@ -3,7 +3,6 @@
   grid-template-columns: 1fr 1px 1fr;
   align-items: center;
   width: 100%;
-  min-height: 384px;
 }
 
 .divider {

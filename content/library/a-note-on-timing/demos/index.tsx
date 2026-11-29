@@ -18,7 +18,7 @@ export function FrequencyFigure() {
   return (
     <Figure
       title="Duration by Frequency"
-      label="Durations fall as frequency rises: onboarding at 600 milliseconds, a page at 400, a sheet at 300, a toast at 240, a menu at 180 and a hover at 100."
+      label="Duration gets shorter the more often it's seen."
       viewBox="0 22 480 162"
       labels={["Seen once", "Seen all day"]}
     >
@@ -57,7 +57,7 @@ export function AsymmetryFigure() {
   return (
     <Figure
       title="Open and Close"
-      label="Two timelines. The menu takes 200 milliseconds to open and 120 to close."
+      label="Open in 200ms, close in 120ms."
       viewBox="0 0 480 116"
     >
       {rows.map(({ name, ms, y }) => (

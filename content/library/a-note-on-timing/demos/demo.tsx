@@ -2,6 +2,7 @@
 
 import { type CSSProperties, useCallback, useRef, useState } from "react";
 import { Control, Controls } from "@/components/controls";
+import { Frame } from "@/components/frame";
 import { useDismiss } from "@/components/writing/use-dismiss";
 import styles from "./demo.module.css";
 
@@ -26,50 +27,50 @@ export function DurationDemo() {
   useDismiss(ref, open, close);
 
   return (
-    <div className={styles.demo}>
-      <div
-        className={styles.stage}
-        style={{ "--duration": duration } as CSSProperties}
-      >
-        <div className={styles.anchor} ref={ref}>
-          <button
-            type="button"
-            className={styles.trigger}
-            aria-expanded={open}
-            aria-haspopup="menu"
-            onClick={() => setOpen((value) => !value)}
-          >
-            Open menu
-          </button>
-          <div
-            className={styles.menu}
-            role="menu"
-            data-open={open || undefined}
-            inert={!open}
-          >
-            {items.map((item) => (
-              <button
-                key={item}
-                type="button"
-                role="menuitem"
-                className={styles.item}
-                onClick={close}
-              >
-                {item}
-              </button>
-            ))}
-          </div>
+    <Frame
+      className={styles.stage}
+      style={{ "--duration": duration } as CSSProperties}
+      controls={
+        <Controls>
+          <Control
+            label="Duration"
+            options={durations}
+            value={duration}
+            onChange={setDuration}
+          />
+        </Controls>
+      }
+    >
+      <div className={styles.anchor} ref={ref}>
+        <button
+          type="button"
+          className={styles.trigger}
+          aria-expanded={open}
+          aria-haspopup="menu"
+          onClick={() => setOpen((value) => !value)}
+        >
+          Open menu
+        </button>
+        <div
+          className={styles.menu}
+          role="menu"
+          data-open={open || undefined}
+          inert={!open}
+        >
+          {items.map((item) => (
+            <button
+              key={item}
+              type="button"
+              role="menuitem"
+              className={styles.item}
+              onClick={close}
+            >
+              {item}
+            </button>
+          ))}
         </div>
-        <p className={styles.note}>{notes[duration]}</p>
       </div>
-      <Controls>
-        <Control
-          label="Duration"
-          options={durations}
-          value={duration}
-          onChange={setDuration}
-        />
-      </Controls>
-    </div>
+      <p className={styles.note}>{notes[duration]}</p>
+    </Frame>
   );
 }

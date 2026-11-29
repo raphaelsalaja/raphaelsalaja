@@ -1,13 +1,12 @@
 .demo {
   display: flex;
   flex-direction: column;
+  align-items: stretch;
   align-self: stretch;
+  justify-content: flex-start;
   width: 100%;
+  /* The desktop sets its own height, so a phone has no empty frame below it. */
+  min-height: 0;
   container-name: demo;
   container-type: inline-size;
-}
-
-/* The desktop sets its own height, so a phone has no empty frame below it. */
-:global([data-demo]):has(> .demo[data-demo-id="genie"]) {
-  min-height: 0;
 }

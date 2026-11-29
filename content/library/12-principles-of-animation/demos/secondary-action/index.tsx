@@ -3,6 +3,7 @@
 import { MotionConfig, motion } from "motion/react";
 import { useState } from "react";
 import useMeasure from "react-use-measure";
+import { Frame } from "@/components/frame";
 import { IconCircleCheckFill } from "@/components/icons";
 import styles from "./styles.module.css";
 
@@ -27,131 +28,135 @@ export function SecondaryAction() {
   }
 
   return (
-    <div className={styles.container}>
-      <MotionConfig
-        transition={{
-          scale: {
-            duration: 0.5,
-            type: "spring",
-            bounce: 0.3,
-          },
-          default: {
-            ease: [0.19, 1, 0.22, 1],
-            duration: 0.4,
-          },
-        }}
-      >
-        <motion.button
-          layout
-          initial={false}
-          whileTap={{ scale: 0.95 }}
-          whileHover={{ scale: 1.05 }}
-          transformTemplate={(_latest, generated) =>
-            `translate(-50%, -50%) ${generated}`
-          }
-          animate={{
-            width: bounds.width > 10 ? bounds.width : "auto",
+    <Frame>
+      <div className={styles.container}>
+        <MotionConfig
+          transition={{
+            scale: {
+              duration: 0.5,
+              type: "spring",
+              bounce: 0.3,
+            },
+            default: {
+              ease: [0.19, 1, 0.22, 1],
+              duration: 0.4,
+            },
           }}
-          onClick={handleClick}
-          data-state={state.toLowerCase()}
-          className={styles.button}
         >
-          <div
-            ref={ref}
-            style={{
-              whiteSpace: "nowrap",
-              width: "fit-content",
-              position: "relative",
+          <motion.button
+            layout
+            initial={false}
+            whileTap={{ scale: 0.95 }}
+            whileHover={{ scale: 1.05 }}
+            transformTemplate={(_latest, generated) =>
+              `translate(-50%, -50%) ${generated}`
+            }
+            animate={{
+              width: bounds.width > 10 ? bounds.width : "auto",
             }}
-            className={styles.inner}
+            onClick={handleClick}
+            data-state={state.toLowerCase()}
+            className={styles.button}
           >
-            <motion.div
-              key="success"
-              layout="position"
-              initial={false}
-              animate={{
-                opacity: state === State.Success ? 1 : 0,
-                scale: state === State.Success ? 1 : 0,
-              }}
-              className={styles.icon}
+            <div
+              ref={ref}
               style={{
-                width: state === State.Success ? "auto" : 0,
-                marginRight: state === State.Success ? 8 : 0,
+                whiteSpace: "nowrap",
+                width: "fit-content",
+                position: "relative",
               }}
+              className={styles.inner}
             >
-              <Check />
-            </motion.div>
+              <motion.div
+                key="success"
+                layout="position"
+                initial={false}
+                animate={{
+                  opacity: state === State.Success ? 1 : 0,
+                  scale: state === State.Success ? 1 : 0,
+                }}
+                className={styles.icon}
+                style={{
+                  width: state === State.Success ? "auto" : 0,
+                  marginRight: state === State.Success ? 8 : 0,
+                }}
+              >
+                <Check />
+              </motion.div>
 
-            <motion.div
-              key="loading"
-              layout="position"
-              initial={false}
-              animate={{
-                opacity: state === State.Loading ? 1 : 0,
-                scale: state === State.Loading ? 1 : 0,
-              }}
-              className={styles.icon}
-              style={{
-                width: state === State.Loading ? "auto" : 0,
-                marginRight: state === State.Loading ? 8 : 0,
-              }}
-            >
-              <Spinner />
-            </motion.div>
+              <motion.div
+                key="loading"
+                layout="position"
+                initial={false}
+                animate={{
+                  opacity: state === State.Loading ? 1 : 0,
+                  scale: state === State.Loading ? 1 : 0,
+                }}
+                className={styles.icon}
+                style={{
+                  width: state === State.Loading ? "auto" : 0,
+                  marginRight: state === State.Loading ? 8 : 0,
+                }}
+              >
+                <Spinner />
+              </motion.div>
 
-            <motion.span
-              layout="position"
-              initial={false}
-              animate={{
-                opacity:
-                  state === State.Loading || state === State.Idle ? 1 : 0,
-              }}
-              className={styles.label}
-              style={{
-                width:
-                  state === State.Loading || state === State.Idle ? "auto" : 0,
-              }}
-            >
-              Run
-            </motion.span>
-            <motion.span
-              layout="position"
-              initial={false}
-              animate={{
-                opacity: state === State.Loading ? 1 : 0,
-              }}
-              className={styles.label}
-              style={{
-                width: state === State.Loading ? "auto" : 0,
-              }}
-            >
-              ning
-            </motion.span>
-            <motion.span
-              layout="position"
-              initial={false}
-              className={styles.label}
-            >
-              {state !== State.Success && <>&nbsp;</>}
-              Simulation
-            </motion.span>
-            <motion.span
-              layout="position"
-              initial={false}
-              animate={{
-                opacity: state === State.Success ? 1 : 0,
-              }}
-              className={styles.label}
-              style={{
-                width: state === State.Success ? "auto" : 0,
-              }}
-            >
-              &nbsp;Done!
-            </motion.span>
-          </div>
-        </motion.button>
-      </MotionConfig>
-    </div>
+              <motion.span
+                layout="position"
+                initial={false}
+                animate={{
+                  opacity:
+                    state === State.Loading || state === State.Idle ? 1 : 0,
+                }}
+                className={styles.label}
+                style={{
+                  width:
+                    state === State.Loading || state === State.Idle
+                      ? "auto"
+                      : 0,
+                }}
+              >
+                Run
+              </motion.span>
+              <motion.span
+                layout="position"
+                initial={false}
+                animate={{
+                  opacity: state === State.Loading ? 1 : 0,
+                }}
+                className={styles.label}
+                style={{
+                  width: state === State.Loading ? "auto" : 0,
+                }}
+              >
+                ning
+              </motion.span>
+              <motion.span
+                layout="position"
+                initial={false}
+                className={styles.label}
+              >
+                {state !== State.Success && <>&nbsp;</>}
+                Simulation
+              </motion.span>
+              <motion.span
+                layout="position"
+                initial={false}
+                animate={{
+                  opacity: state === State.Success ? 1 : 0,
+                }}
+                className={styles.label}
+                style={{
+                  width: state === State.Success ? "auto" : 0,
+                }}
+              >
+                &nbsp;Done!
+              </motion.span>
+            </div>
+          </motion.button>
+        </MotionConfig>
+      </div>
+    </Frame>
   );
 }
 

@@ -12,6 +12,7 @@ import { useRef, useState } from "react";
 import { CodeBlock } from "@/components/code-block";
 import { Highlighted, type Line } from "@/components/code-block/tokens";
 import { Control, Controls } from "@/components/controls";
+import { Frame } from "@/components/frame";
 import { Showcase } from "@/components/showcase";
 import { SPEED, SPEEDS, type Speed } from "@/content/work/genie/demos/shared";
 import styles from "./customise.module.css";
@@ -148,145 +149,145 @@ export function Customise() {
         </CodeBlock>
       }
     >
-      <div className={styles.frame}>
-        <div
-          ref={stage}
-          className={styles.stage}
-          data-effect={isLaunch ? "launch" : "genie"}
-          data-hide-target={isLaunch && hide === "Off" ? "off" : undefined}
-        >
-          <div ref={notes} className={styles.notes} aria-hidden>
-            {NOTES.map((note) => (
-              <div key={note} className={styles.note}>
-                <span />
-                <span />
-              </div>
-            ))}
-          </div>
-          <span ref={readout} className={styles.label}>
-            Closed
-          </span>
-          <Popup
-            key={`${effect}-${component}`}
-            component={component}
-            stage={stage}
-            trigger={trigger}
-            popup={popup}
-            side={isLaunch ? "bottom" : (side.toLowerCase() as Side)}
-          />
+      <Frame
+        ref={stage}
+        className={styles.stage}
+        data-effect={isLaunch ? "launch" : "genie"}
+        data-hide-target={isLaunch && hide === "Off" ? "off" : undefined}
+        controls={
+          <Controls>
+            <Control
+              label="Effect"
+              options={EFFECTS}
+              value={effect}
+              onChange={(next) => {
+                setEffect(next);
+                say("Closed");
+              }}
+            />
+            <Control
+              label="Component"
+              options={COMPONENTS}
+              value={component}
+              onChange={(next) => {
+                setComponent(next);
+                say("Closed");
+              }}
+            />
+            {isLaunch ? (
+              <>
+                <Control
+                  label="Springs"
+                  options={SPRINGS}
+                  value={spring}
+                  onChange={setSpring}
+                />
+                <Control
+                  label="Grid"
+                  options={GRIDS}
+                  value={grid}
+                  onChange={setGrid}
+                />
+                <Control
+                  label="Home"
+                  options={SWITCH}
+                  value={home}
+                  onChange={setHome}
+                />
+                <Control
+                  label="Hide Target"
+                  options={SWITCH}
+                  value={hide}
+                  onChange={setHide}
+                />
+                <Control
+                  label="Fade"
+                  options={FADES}
+                  value={fade}
+                  onChange={setFade}
+                />
+              </>
+            ) : (
+              <>
+                <Control
+                  label="Target"
+                  options={SIDES}
+                  value={side}
+                  onChange={setSide}
+                />
+                <Control
+                  label="Duration"
+                  options={DURATIONS}
+                  value={duration}
+                  onChange={setDuration}
+                />
+                <Control
+                  label="Scale"
+                  options={SCALES}
+                  value={scale}
+                  onChange={setScale}
+                />
+                <Control
+                  label="Fade"
+                  options={SWITCH}
+                  value={genieFade}
+                  onChange={setGenieFade}
+                />
+                <Control
+                  label="Blur"
+                  options={SWITCH}
+                  value={blur}
+                  onChange={setBlur}
+                />
+                <Control
+                  label="Hide Target"
+                  options={SWITCH}
+                  value={genieHide}
+                  onChange={setGenieHide}
+                />
+              </>
+            )}
+            <Control
+              label="Reduced Motion"
+              options={MOTIONS}
+              value={motion}
+              onChange={setMotion}
+            />
+            <Control
+              label="Speed"
+              options={SPEEDS}
+              value={speed}
+              onChange={setSpeed}
+            />
+            <Control
+              label="Debug"
+              options={SWITCH}
+              value={debug}
+              onChange={setDebug}
+            />
+          </Controls>
+        }
+      >
+        <div ref={notes} className={styles.notes} aria-hidden>
+          {NOTES.map((note) => (
+            <div key={note} className={styles.note}>
+              <span />
+              <span />
+            </div>
+          ))}
         </div>
-        <Controls>
-          <Control
-            label="Effect"
-            options={EFFECTS}
-            value={effect}
-            onChange={(next) => {
-              setEffect(next);
-              say("Closed");
-            }}
-          />
-          <Control
-            label="Component"
-            options={COMPONENTS}
-            value={component}
-            onChange={(next) => {
-              setComponent(next);
-              say("Closed");
-            }}
-          />
-          {isLaunch ? (
-            <>
-              <Control
-                label="Springs"
-                options={SPRINGS}
-                value={spring}
-                onChange={setSpring}
-              />
-              <Control
-                label="Grid"
-                options={GRIDS}
-                value={grid}
-                onChange={setGrid}
-              />
-              <Control
-                label="Home"
-                options={SWITCH}
-                value={home}
-                onChange={setHome}
-              />
-              <Control
-                label="Hide Target"
-                options={SWITCH}
-                value={hide}
-                onChange={setHide}
-              />
-              <Control
-                label="Fade"
-                options={FADES}
-                value={fade}
-                onChange={setFade}
-              />
-            </>
-          ) : (
-            <>
-              <Control
-                label="Target"
-                options={SIDES}
-                value={side}
-                onChange={setSide}
-              />
-              <Control
-                label="Duration"
-                options={DURATIONS}
-                value={duration}
-                onChange={setDuration}
-              />
-              <Control
-                label="Scale"
-                options={SCALES}
-                value={scale}
-                onChange={setScale}
-              />
-              <Control
-                label="Fade"
-                options={SWITCH}
-                value={genieFade}
-                onChange={setGenieFade}
-              />
-              <Control
-                label="Blur"
-                options={SWITCH}
-                value={blur}
-                onChange={setBlur}
-              />
-              <Control
-                label="Hide Target"
-                options={SWITCH}
-                value={genieHide}
-                onChange={setGenieHide}
-              />
-            </>
-          )}
-          <Control
-            label="Reduced Motion"
-            options={MOTIONS}
-            value={motion}
-            onChange={setMotion}
-          />
-          <Control
-            label="Speed"
-            options={SPEEDS}
-            value={speed}
-            onChange={setSpeed}
-          />
-          <Control
-            label="Debug"
-            options={SWITCH}
-            value={debug}
-            onChange={setDebug}
-          />
-        </Controls>
-      </div>
+        <span ref={readout} className={styles.label}>
+          Closed
+        </span>
+        <Popup
+          key={`${effect}-${component}`}
+          component={component}
+          stage={stage}
+          trigger={trigger}
+          popup={popup}
+          side={isLaunch ? "bottom" : (side.toLowerCase() as Side)}
+        />
+      </Frame>
     </Showcase>
   );
 }

@@ -15,14 +15,14 @@ That used to be days of work, but now it's a first draft. I'd rather start from 
 What it misses is small and repeated: spacing that doesn't match the rest of the product, a hover state that scales when nothing else does, motion that plays every time because nobody told it not to and copy that sounds helpful but says nothing.
 
 <SpacingFigure />
-<sub>In the first result the gaps run 12, 20 and 9 and no two boxes share a height or a radius, and after the pass every gap is 16 and every box matches.</sub>
+<sub>12, 20 and 9, then 16.</sub>
 
 The first result usually has a gap of 12 here, 20 there and 9 somewhere else, with four corner radii on four cards and heights that are close but not equal. Any one of these would pass review, but together they make a screen that feels slightly unsteady, the way a room feels when one picture frame is crooked.
 
 Motion goes the same way. A model will happily add an entrance animation to a card, a scale to a button and a bounce to a menu, each with its own duration and curve. Every one of them looks reasonable alone, but none of them were chosen with the others in mind.
 
 <MotionFigure />
-<sub>In the first result the card eases in and out over 600ms, the button overshoots over 300ms and the menu bounces over 500ms. After the pass the card's entrance is gone and the button and menu share one ease-out at 160ms.</sub>
+<sub>600ms, 300ms and 500ms, then one ease-out at 160ms.</sub>
 
 Copy has the same problem, because models write in a voice that's confident, friendly and empty: "Unlock powerful insights" or "Seamlessly transform your workflow." It sounds like a product but says nothing about this one.
 
@@ -35,7 +35,7 @@ Switch between a card as it often comes out and the same card after the pass.
 <Demo>
   <PassDemo />
 </Demo>
-<sub>The first card rises in at a tilt, with a gradient sparkle, a title-case headline and a pill button that grows on hover. After the pass it's a plain weekly report card that says three reports are ready, and its button gives slightly when pressed.</sub>
+<sub>The first card rises in at a tilt. After the pass it says three reports are ready.</sub>
 
 Nothing in the first version is broken, and plenty of teams would ship it. It has a gradient, a sparkle icon, title case, a button that grows on hover, an entrance that plays on every visit and padding that's different on every side. The words are about nothing in particular.
 

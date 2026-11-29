@@ -5,6 +5,7 @@ import { morph } from "@web-kits/springboard";
 import { useOrigin } from "@web-kits/springboard/react";
 import { type CSSProperties, useRef, useState } from "react";
 import { Control, Controls } from "@/components/controls";
+import { Frame } from "@/components/frame";
 import { SPEED, SPEEDS, type Speed } from "@/content/work/genie/demos/shared";
 import { Bag, Camera, Check, Microphone, Plus } from "./icons";
 import styles from "./menu.module.css";
@@ -43,49 +44,48 @@ export function GlassMenu() {
   });
 
   return (
-    <div>
-      <div ref={stage} className={styles.stage}>
-        <Menu.Root modal={false}>
-          <Menu.Trigger
-            ref={trigger}
-            className={styles.button}
-            aria-label="New"
+    <Frame
+      ref={stage}
+      className={styles.stage}
+      controls={
+        <Controls>
+          <Control
+            label="Speed"
+            options={SPEEDS}
+            value={speed}
+            onChange={setSpeed}
+          />
+        </Controls>
+      }
+    >
+      <Menu.Root modal={false}>
+        <Menu.Trigger ref={trigger} className={styles.button} aria-label="New">
+          <Plus />
+        </Menu.Trigger>
+        <Menu.Portal container={stage}>
+          <Menu.Positioner
+            side="top"
+            align="end"
+            sideOffset={-OVERLAP - 46}
+            alignOffset={-OVERLAP}
           >
-            <Plus />
-          </Menu.Trigger>
-          <Menu.Portal container={stage}>
-            <Menu.Positioner
-              side="top"
-              align="end"
-              sideOffset={-OVERLAP - 46}
-              alignOffset={-OVERLAP}
-            >
-              <Menu.Popup ref={popup} className={styles.menu}>
-                {ACTIONS.map(({ label, Icon, tint, ink }) => (
-                  <Menu.Item
-                    key={label}
-                    className={styles.item}
-                    style={{ "--tint": tint, "--ink": ink } as CSSProperties}
-                  >
-                    <span className={styles.icon}>
-                      <Icon />
-                    </span>
-                    {label}
-                  </Menu.Item>
-                ))}
-              </Menu.Popup>
-            </Menu.Positioner>
-          </Menu.Portal>
-        </Menu.Root>
-      </div>
-      <Controls>
-        <Control
-          label="Speed"
-          options={SPEEDS}
-          value={speed}
-          onChange={setSpeed}
-        />
-      </Controls>
-    </div>
+            <Menu.Popup ref={popup} className={styles.menu}>
+              {ACTIONS.map(({ label, Icon, tint, ink }) => (
+                <Menu.Item
+                  key={label}
+                  className={styles.item}
+                  style={{ "--tint": tint, "--ink": ink } as CSSProperties}
+                >
+                  <span className={styles.icon}>
+                    <Icon />
+                  </span>
+                  {label}
+                </Menu.Item>
+              ))}
+            </Menu.Popup>
+          </Menu.Positioner>
+        </Menu.Portal>
+      </Menu.Root>
+    </Frame>
   );
 }

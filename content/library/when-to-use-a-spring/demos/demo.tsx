@@ -3,6 +3,7 @@
 import { animate, motion, type Transition, useMotionValue } from "motion/react";
 import { useState } from "react";
 import { Control, Controls } from "@/components/controls";
+import { Frame } from "@/components/frame";
 import styles from "./demo.module.css";
 
 const modes = ["Ease", "Bounce 0", "Bounce 0.2", "Bounce 0.5"] as const;
@@ -34,30 +35,32 @@ export function SpringDemo() {
   };
 
   return (
-    <div className={styles.demo}>
-      <div className={styles.stage}>
-        <div className={styles.area}>
-          <motion.div
-            className={styles.card}
-            drag
-            dragMomentum={false}
-            style={{ x, y }}
-            whileDrag={{ scale: 1.04 }}
-            onDragEnd={release}
-          >
-            Drag
-          </motion.div>
-        </div>
-        <p className={styles.note}>{notes[mode]}</p>
+    <Frame
+      className={styles.stage}
+      controls={
+        <Controls>
+          <Control
+            label="Release"
+            options={modes}
+            value={mode}
+            onChange={setMode}
+          />
+        </Controls>
+      }
+    >
+      <div className={styles.area}>
+        <motion.div
+          className={styles.card}
+          drag
+          dragMomentum={false}
+          style={{ x, y }}
+          whileDrag={{ scale: 1.04 }}
+          onDragEnd={release}
+        >
+          Drag
+        </motion.div>
       </div>
-      <Controls>
-        <Control
-          label="Release"
-          options={modes}
-          value={mode}
-          onChange={setMode}
-        />
-      </Controls>
-    </div>
+      <p className={styles.note}>{notes[mode]}</p>
+    </Frame>
   );
 }

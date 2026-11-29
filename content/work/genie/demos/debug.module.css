@@ -1,19 +1,8 @@
-.lab {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 264px;
-  gap: 16px;
-  align-items: start;
-  align-self: stretch;
-  width: 100%;
-
-  @media (max-width: 800px) {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-.stageColumn {
-  display: grid;
-  gap: 8px;
+/* The stage fills its frame edge to edge, with the panel underneath. */
+.stage {
+  align-items: stretch;
+  justify-content: flex-start;
+  min-height: 0;
 
   > :first-child {
     margin: 0;
@@ -111,12 +100,6 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
-  align-self: stretch;
-
-  > :last-child {
-    flex: none;
-    margin-top: auto;
-  }
 }
 
 .group {

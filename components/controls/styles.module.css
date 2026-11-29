@@ -5,7 +5,8 @@
   align-self: stretch;
   padding: 0 16px 16px;
 
-  :global([data-showcase]) & {
+  /* Under a frame's card, the controls line up with its edges. */
+  :global([data-frame]) ~ & {
     padding: 0;
   }
 }

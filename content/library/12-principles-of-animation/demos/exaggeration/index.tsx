@@ -3,6 +3,7 @@
 import { AnimatePresence, motion, useAnimate } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import useMeasure from "react-use-measure";
+import { Frame } from "@/components/frame";
 import styles from "./styles.module.css";
 
 const SUCCESS_DURATION = 2000;
@@ -96,65 +97,67 @@ export function Exaggeration() {
   const [ref, bounds] = useMeasure();
 
   return (
-    <motion.div
-      initial={false}
-      animate={{
-        height: bounds.height > 10 ? bounds.height : "auto",
-      }}
-      transition={{
-        duration: 0.4,
-        ease: [0.25, 1, 0.5, 1],
-        delay: 0.01,
-      }}
-    >
-      <div
-        ref={ref}
-        style={{
-          whiteSpace: "nowrap",
-          width: "fit-content",
-          position: "relative",
-          padding: "0 12px",
+    <Frame>
+      <motion.div
+        initial={false}
+        animate={{
+          height: bounds.height > 10 ? bounds.height : "auto",
+        }}
+        transition={{
+          duration: 0.4,
+          ease: [0.25, 1, 0.5, 1],
+          delay: 0.01,
         }}
       >
-        <motion.div className={styles.container}>
-          <form onSubmit={handleInputSubmit} className={styles.form}>
-            <motion.input
-              ref={inputRef}
-              className={getInputClassName()}
-              placeholder="Favourite Fruit..."
-              maxLength={24}
-              value={value}
-              onChange={handleInputChange}
-              readOnly={isInSuccessState}
-            />
-          </form>
-          <AnimatePresence mode="popLayout">
-            {hint && (
-              <motion.p
-                initial={{
-                  opacity: 0,
-                  filter: "blur(4px)",
-                }}
-                animate={{
-                  opacity: 1,
-                  filter: "blur(0px)",
-                }}
-                exit={{
-                  opacity: 0,
-                  filter: "blur(4px)",
-                }}
-                transition={{
-                  ease: [0.19, 1, 0.22, 1],
-                  duration: 0.4,
-                }}
-                className={styles.hint}
-              >
-                Try Pear.
-              </motion.p>
-            )}
-          </AnimatePresence>
-        </motion.div>
-      </div>
-    </motion.div>
+        <div
+          ref={ref}
+          style={{
+            whiteSpace: "nowrap",
+            width: "fit-content",
+            position: "relative",
+            padding: "0 12px",
+          }}
+        >
+          <motion.div className={styles.container}>
+            <form onSubmit={handleInputSubmit} className={styles.form}>
+              <motion.input
+                ref={inputRef}
+                className={getInputClassName()}
+                placeholder="Favourite Fruit..."
+                maxLength={24}
+                value={value}
+                onChange={handleInputChange}
+                readOnly={isInSuccessState}
+              />
+            </form>
+            <AnimatePresence mode="popLayout">
+              {hint && (
+                <motion.p
+                  initial={{
+                    opacity: 0,
+                    filter: "blur(4px)",
+                  }}
+                  animate={{
+                    opacity: 1,
+                    filter: "blur(0px)",
+                  }}
+                  exit={{
+                    opacity: 0,
+                    filter: "blur(4px)",
+                  }}
+                  transition={{
+                    ease: [0.19, 1, 0.22, 1],
+                    duration: 0.4,
+                  }}
+                  className={styles.hint}
+                >
+                  Try Pear.
+                </motion.p>
+              )}
+            </AnimatePresence>
+          </motion.div>
+        </div>
+      </motion.div>
+    </Frame>
   );
 }

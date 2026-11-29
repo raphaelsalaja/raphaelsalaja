@@ -13,7 +13,7 @@ export function GapFigure() {
   return (
     <Figure
       title="The Handoff Gap"
-      label="Two bars on a line from how it looks to how it works. The designer covers the left, the engineer covers the right, and a dashed gap sits between them, where quality dies. A third bar, the design engineer, spans the gap."
+      label="The design engineer's bar is the one that crosses the gap."
       viewBox="0 0 480 128"
       labels={["How it looks", "How it works"]}
     >
@@ -82,7 +82,7 @@ export function FloorFigure() {
   return (
     <Figure
       title="Past the Static Design"
-      label="A vertical line marks the static design. The front-end engineer's bar stops exactly at it. The design engineer's bar reaches the same line and keeps going, dashed, into motion, states and feel."
+      label="Past the static design, the bar continues, dashed."
       viewBox="0 0 480 128"
     >
       <path className={figure.faint} d={`M${FILE} 22V124`} />

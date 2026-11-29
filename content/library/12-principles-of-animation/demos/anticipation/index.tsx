@@ -3,6 +3,7 @@
 import { Checkbox } from "@base-ui/react/checkbox";
 import { AnimatePresence, motion } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Frame } from "@/components/frame";
 import {
   IconBoltFill,
   IconCheck,
@@ -89,102 +90,104 @@ export function Anticipation() {
   }, [clearTimers]);
 
   return (
-    <div className={styles.container}>
-      <div className={styles.issues}>
-        <div className={styles.header}>
-          <div className={styles.title}>Tasks</div>
-          <div className={styles.line} />
+    <Frame>
+      <div className={styles.container}>
+        <div className={styles.issues}>
+          <div className={styles.header}>
+            <div className={styles.title}>Tasks</div>
+            <div className={styles.line} />
+          </div>
+          <AnimatePresence>
+            {issue.visible && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{
+                  ease: [0.19, 1, 0.22, 1],
+                  duration: 0.4,
+                }}
+                className={styles.issue}
+                onClick={handleIssueClick}
+                data-state={isSelected ? "checked" : "unchecked"}
+              >
+                <Checkbox.Root checked={isSelected} className={styles.checkbox}>
+                  <Checkbox.Indicator className={styles.indicator}>
+                    <IconCheck
+                      size={14}
+                      strokeWidth={1.75}
+                      className={styles.check}
+                      style={{ color: "var(--white)" }}
+                    />
+                  </Checkbox.Indicator>
+                </Checkbox.Root>
+                <div className={styles.priority}>
+                  <HighPriority />
+                </div>
+                <span className={styles.id}>{issue.id}</span>
+                <InProgress className={styles.status} />
+                <span className={styles.title}>{issue.title}</span>
+                <div className={styles.spacer} />
+                <IconCircleUserFill className={styles.avatar} />
+                <div className={styles.date}>{issue.date}</div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
+
         <AnimatePresence>
-          {issue.visible && (
+          {isSelected && (
             <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
+              initial={{
+                opacity: 0,
+                y: 64,
+                scale: 0.98,
+              }}
+              animate={{
+                opacity: 1,
+                y: 0,
+                scale: 1,
+              }}
+              exit={{
+                opacity: 0,
+                y: 64,
+                scale: 1,
+              }}
+              transformTemplate={(_latest, generated) =>
+                `translate(-50%, -0%) ${generated}`
+              }
               transition={{
                 ease: [0.19, 1, 0.22, 1],
-                duration: 0.4,
+                duration: 0.6,
               }}
-              className={styles.issue}
-              onClick={handleIssueClick}
-              data-state={isSelected ? "checked" : "unchecked"}
+              className={styles.popup}
             >
-              <Checkbox.Root checked={isSelected} className={styles.checkbox}>
-                <Checkbox.Indicator className={styles.indicator}>
-                  <IconCheck
-                    size={14}
-                    strokeWidth={1.75}
-                    className={styles.check}
-                    style={{ color: "var(--white)" }}
-                  />
-                </Checkbox.Indicator>
-              </Checkbox.Root>
-              <div className={styles.priority}>
-                <HighPriority />
-              </div>
-              <span className={styles.id}>{issue.id}</span>
-              <InProgress className={styles.status} />
-              <span className={styles.title}>{issue.title}</span>
-              <div className={styles.spacer} />
-              <IconCircleUserFill className={styles.avatar} />
-              <div className={styles.date}>{issue.date}</div>
+              <IconBoltFill className={styles.bolt} />
+              <span className={styles.selected}>Quick Actions</span>
+              <button
+                type="button"
+                className={styles.clear}
+                onClick={handleClearClick}
+              >
+                Clear
+              </button>
+              <button
+                type="button"
+                className={styles.delete}
+                onMouseDown={handleDeleteStart}
+                onMouseUp={handleDeleteEnd}
+                onMouseLeave={handleDeleteEnd}
+                onTouchStart={handleDeleteStart}
+                onTouchEnd={handleDeleteEnd}
+                data-holding={isHolding}
+              >
+                <div aria-hidden="true" className={styles.hold} />
+                Delete
+              </button>
             </motion.div>
           )}
         </AnimatePresence>
       </div>
-
-      <AnimatePresence>
-        {isSelected && (
-          <motion.div
-            initial={{
-              opacity: 0,
-              y: 64,
-              scale: 0.98,
-            }}
-            animate={{
-              opacity: 1,
-              y: 0,
-              scale: 1,
-            }}
-            exit={{
-              opacity: 0,
-              y: 64,
-              scale: 1,
-            }}
-            transformTemplate={(_latest, generated) =>
-              `translate(-50%, -0%) ${generated}`
-            }
-            transition={{
-              ease: [0.19, 1, 0.22, 1],
-              duration: 0.6,
-            }}
-            className={styles.popup}
-          >
-            <IconBoltFill className={styles.bolt} />
-            <span className={styles.selected}>Quick Actions</span>
-            <button
-              type="button"
-              className={styles.clear}
-              onClick={handleClearClick}
-            >
-              Clear
-            </button>
-            <button
-              type="button"
-              className={styles.delete}
-              onMouseDown={handleDeleteStart}
-              onMouseUp={handleDeleteEnd}
-              onMouseLeave={handleDeleteEnd}
-              onTouchStart={handleDeleteStart}
-              onTouchEnd={handleDeleteEnd}
-              data-holding={isHolding}
-            >
-              <div aria-hidden="true" className={styles.hold} />
-              Delete
-            </button>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
+    </Frame>
   );
 }

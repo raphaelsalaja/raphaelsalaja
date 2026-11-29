@@ -1,0 +1,22 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-self: stretch;
+  width: 100%;
+}
+
+/* Every default sits under :where, so a demo's own class always wins. A
+   stage centres what it holds unless that class says otherwise. */
+:where(.frame) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 384px;
+  overflow: hidden;
+  background: var(--background-primary);
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px var(--border-primary);
+}

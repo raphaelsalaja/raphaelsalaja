@@ -13,6 +13,7 @@ import {
 } from "react";
 import { IconCopy, IconDotsFill, IconToastFill } from "@/components/icons";
 import "./colors.css";
+import { Frame } from "@/components/frame";
 import styles from "./styles.module.css";
 
 type Step = "expanded" | "customize" | "edit";
@@ -306,103 +307,105 @@ export function FamilyWallet() {
   }, [stage]);
 
   return (
-    <MotionConfig
-      reducedMotion="user"
-      transition={{ ease: EASE, duration: DURATION }}
-    >
-      <Dialog.Root
-        open={stage !== "collapsed"}
-        onOpenChange={(open) => {
-          if (open) setStage("expanded");
-          else if (!closing) close();
-        }}
+    <Frame>
+      <MotionConfig
+        reducedMotion="user"
+        transition={{ ease: EASE, duration: DURATION }}
       >
-        <div ref={slotRef} className={styles.slot} style={palette}>
-          {stage === "collapsed" && (
-            <Dialog.Trigger
-              nativeButton={false}
-              aria-label="Open wallet"
-              render={
-                <Card
-                  whileHover={{ scale: 0.98, opacity: 0.8 }}
-                  whileTap={{ scale: 0.95 }}
-                >
-                  <Collapsed name={name} />
-                </Card>
-              }
-            />
-          )}
-        </div>
-
-        <Dialog.Portal keepMounted>
-          <Dialog.Backdrop
-            className={styles.backdrop}
-            data-closing={closing || undefined}
-          />
-
-          <Dialog.Popup className={styles.popup} style={palette}>
-            {closing && origin && (
-              <Card
-                style={{
-                  position: "absolute",
-                  top: origin.top,
-                  left: origin.left,
-                  width: origin.width,
-                }}
-              >
-                <Collapsed name={name} blurIn />
-              </Card>
-            )}
-
-            {isStep(stage) && (
-              <Card style={{ width: 400 }}>
-                <Identity
-                  name={name}
-                  editing={editing}
-                  inputRef={inputRef}
-                  onChange={setName}
-                  onCommit={commitName}
-                  onDone={() => advance("edit")}
-                />
-
-                <div className={styles.column}>
-                  <motion.button
-                    type="button"
-                    layout
-                    layoutAnchor={TOP_RIGHT}
-                    className={styles.copy}
-                    initial={blur.hidden}
-                    animate={{ ...blur.shown, opacity: editing ? 0.5 : 1 }}
-                    whileHover={{ scale: 0.98 }}
+        <Dialog.Root
+          open={stage !== "collapsed"}
+          onOpenChange={(open) => {
+            if (open) setStage("expanded");
+            else if (!closing) close();
+          }}
+        >
+          <div ref={slotRef} className={styles.slot} style={palette}>
+            {stage === "collapsed" && (
+              <Dialog.Trigger
+                nativeButton={false}
+                aria-label="Open wallet"
+                render={
+                  <Card
+                    whileHover={{ scale: 0.98, opacity: 0.8 }}
                     whileTap={{ scale: 0.95 }}
-                    onClick={() => navigator.clipboard.writeText(ADDRESS)}
                   >
-                    Copy Address
-                    <IconCopy size={16} strokeWidth={2} />
-                  </motion.button>
-
-                  <Action
-                    label={STEPS[stage].action}
-                    editing={editing}
-                    onClick={() => advance(stage)}
-                  />
-                </div>
-              </Card>
+                    <Collapsed name={name} />
+                  </Card>
+                }
+              />
             )}
+          </div>
 
-            <AnimatePresence mode="popLayout" custom={closing}>
-              {stage === "customize" && (
-                <Picker
-                  key="picker"
-                  color={color}
-                  onSelect={setColor}
-                  onSave={close}
-                />
+          <Dialog.Portal keepMounted>
+            <Dialog.Backdrop
+              className={styles.backdrop}
+              data-closing={closing || undefined}
+            />
+
+            <Dialog.Popup className={styles.popup} style={palette}>
+              {closing && origin && (
+                <Card
+                  style={{
+                    position: "absolute",
+                    top: origin.top,
+                    left: origin.left,
+                    width: origin.width,
+                  }}
+                >
+                  <Collapsed name={name} blurIn />
+                </Card>
               )}
-            </AnimatePresence>
-          </Dialog.Popup>
-        </Dialog.Portal>
-      </Dialog.Root>
-    </MotionConfig>
+
+              {isStep(stage) && (
+                <Card style={{ width: 400 }}>
+                  <Identity
+                    name={name}
+                    editing={editing}
+                    inputRef={inputRef}
+                    onChange={setName}
+                    onCommit={commitName}
+                    onDone={() => advance("edit")}
+                  />
+
+                  <div className={styles.column}>
+                    <motion.button
+                      type="button"
+                      layout
+                      layoutAnchor={TOP_RIGHT}
+                      className={styles.copy}
+                      initial={blur.hidden}
+                      animate={{ ...blur.shown, opacity: editing ? 0.5 : 1 }}
+                      whileHover={{ scale: 0.98 }}
+                      whileTap={{ scale: 0.95 }}
+                      onClick={() => navigator.clipboard.writeText(ADDRESS)}
+                    >
+                      Copy Address
+                      <IconCopy size={16} strokeWidth={2} />
+                    </motion.button>
+
+                    <Action
+                      label={STEPS[stage].action}
+                      editing={editing}
+                      onClick={() => advance(stage)}
+                    />
+                  </div>
+                </Card>
+              )}
+
+              <AnimatePresence mode="popLayout" custom={closing}>
+                {stage === "customize" && (
+                  <Picker
+                    key="picker"
+                    color={color}
+                    onSelect={setColor}
+                    onSave={close}
+                  />
+                )}
+              </AnimatePresence>
+            </Dialog.Popup>
+          </Dialog.Portal>
+        </Dialog.Root>
+      </MotionConfig>
+    </Frame>
   );
 }

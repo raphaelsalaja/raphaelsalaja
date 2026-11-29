@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { Frame } from "@/components/frame";
 import { TimeMachine, type TimeMachineFrame } from "@/components/time-machine";
 import { Video } from "@/components/video";
 import { TWITTER_CLIPS } from "./clips";
@@ -13,11 +14,13 @@ export function Appeal() {
   }));
 
   return (
-    <TimeMachine
-      showControls={false}
-      frames={frames}
-      className={styles.container}
-    />
+    <Frame>
+      <TimeMachine
+        showControls={false}
+        frames={frames}
+        className={styles.container}
+      />
+    </Frame>
   );
 }
 

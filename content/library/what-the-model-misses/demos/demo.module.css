@@ -1,10 +1,3 @@
-.demo {
-  display: flex;
-  flex-direction: column;
-  align-self: stretch;
-  width: 100%;
-}
-
 .stage {
   display: flex;
   flex: 1;

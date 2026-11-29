@@ -3,6 +3,7 @@
 import { useMotionBlur } from "@web-kits/motion-blur/react";
 import { type PointerEvent, useCallback, useRef, useState } from "react";
 import { Control, ControlButton, Controls } from "@/components/controls";
+import { Frame } from "@/components/frame";
 import {
   cubicBezier,
   PEAK,
@@ -86,36 +87,38 @@ export function Lab() {
   });
 
   return (
-    <div className={styles.lab}>
-      <div className={styles.body}>
-        <div ref={stage} className={styles.track}>
-          <Streak ref={streak} technique={technique} {...LAB_SHAPE}>
-            <Shape />
-          </Streak>
-        </div>
-        <p ref={readout} className={styles.readout} aria-live="off" />
+    <Frame
+      className={styles.body}
+      controls={
+        <Controls>
+          <Control
+            label="Technique"
+            options={TECHNIQUES}
+            value={technique}
+            onChange={setTechnique}
+          />
+          <Control
+            label="Speed"
+            options={RATES}
+            value={rate}
+            onChange={setRate}
+          />
+          <Control
+            label="Shutter"
+            options={SHUTTERS}
+            value={shutter}
+            onChange={setShutter}
+          />
+        </Controls>
+      }
+    >
+      <div ref={stage} className={styles.track}>
+        <Streak ref={streak} technique={technique} {...LAB_SHAPE}>
+          <Shape />
+        </Streak>
       </div>
-      <Controls>
-        <Control
-          label="Technique"
-          options={TECHNIQUES}
-          value={technique}
-          onChange={setTechnique}
-        />
-        <Control
-          label="Speed"
-          options={RATES}
-          value={rate}
-          onChange={setRate}
-        />
-        <Control
-          label="Shutter"
-          options={SHUTTERS}
-          value={shutter}
-          onChange={setShutter}
-        />
-      </Controls>
-    </div>
+      <p ref={readout} className={styles.readout} aria-live="off" />
+    </Frame>
   );
 }
 
@@ -228,45 +231,47 @@ export function Throw() {
   };
 
   return (
-    <div className={styles.lab}>
-      <div className={styles.body}>
-        <div
-          ref={stage}
-          className={styles.field}
-          onPointerDown={down}
-          onPointerMove={move}
-          onPointerUp={up}
-          onPointerCancel={up}
-        >
-          <Streak ref={streak} technique={technique} {...BALL}>
-            <div className={styles.handle}>
-              <Shape kind="circle" />
-            </div>
-          </Streak>
-        </div>
+    <Frame
+      className={styles.body}
+      controls={
+        <Controls>
+          <Control
+            label="Technique"
+            options={TECHNIQUES}
+            value={technique}
+            onChange={setTechnique}
+          />
+          <Control
+            label="Shutter"
+            options={SHUTTERS}
+            value={shutter}
+            onChange={setShutter}
+          />
+          <Control
+            label="Speed"
+            options={SPEEDS}
+            value={speed}
+            onChange={setSpeed}
+          />
+          <ControlButton onClick={toss}>Throw</ControlButton>
+        </Controls>
+      }
+    >
+      <div
+        ref={stage}
+        className={styles.field}
+        onPointerDown={down}
+        onPointerMove={move}
+        onPointerUp={up}
+        onPointerCancel={up}
+      >
+        <Streak ref={streak} technique={technique} {...BALL}>
+          <div className={styles.handle}>
+            <Shape kind="circle" />
+          </div>
+        </Streak>
       </div>
-      <Controls>
-        <Control
-          label="Technique"
-          options={TECHNIQUES}
-          value={technique}
-          onChange={setTechnique}
-        />
-        <Control
-          label="Shutter"
-          options={SHUTTERS}
-          value={shutter}
-          onChange={setShutter}
-        />
-        <Control
-          label="Speed"
-          options={SPEEDS}
-          value={speed}
-          onChange={setSpeed}
-        />
-        <ControlButton onClick={toss}>Throw</ControlButton>
-      </Controls>
-    </div>
+    </Frame>
   );
 }
 
@@ -308,43 +313,46 @@ export function Orbit() {
   });
 
   return (
-    <div className={styles.lab}>
-      <div ref={stage} className={`${styles.body} ${styles.orbit}`}>
-        <div
-          className={styles.ring}
-          style={{ width: ORBIT_RADIUS * 2, height: ORBIT_RADIUS * 2 }}
-        />
-        <div
-          ref={host}
-          className={styles.dot}
-          style={{ width: ORBIT_DOT, height: ORBIT_DOT }}
-        >
-          <div className={styles.lens}>
-            <Shape kind="circle" />
-          </div>
+    <Frame
+      ref={stage}
+      className={`${styles.body} ${styles.orbit}`}
+      controls={
+        <Controls>
+          <Control
+            label="Technique"
+            options={TECHNIQUES}
+            value={technique}
+            onChange={setTechnique}
+          />
+          <Control
+            label="Shutter"
+            options={SHUTTERS}
+            value={shutter}
+            onChange={setShutter}
+          />
+          <Control
+            label="Speed"
+            options={SPEEDS}
+            value={speed}
+            onChange={setSpeed}
+          />
+        </Controls>
+      }
+    >
+      <div
+        className={styles.ring}
+        style={{ width: ORBIT_RADIUS * 2, height: ORBIT_RADIUS * 2 }}
+      />
+      <div
+        ref={host}
+        className={styles.dot}
+        style={{ width: ORBIT_DOT, height: ORBIT_DOT }}
+      >
+        <div className={styles.lens}>
+          <Shape kind="circle" />
         </div>
       </div>
-      <Controls>
-        <Control
-          label="Technique"
-          options={TECHNIQUES}
-          value={technique}
-          onChange={setTechnique}
-        />
-        <Control
-          label="Shutter"
-          options={SHUTTERS}
-          value={shutter}
-          onChange={setShutter}
-        />
-        <Control
-          label="Speed"
-          options={SPEEDS}
-          value={speed}
-          onChange={setSpeed}
-        />
-      </Controls>
-    </div>
+    </Frame>
   );
 }
 
@@ -391,34 +399,36 @@ export function Snap() {
   });
 
   return (
-    <div className={styles.lab}>
-      <div className={styles.body}>
-        <div ref={stage} className={styles.track}>
-          <Streak ref={streak} technique={technique} {...PANEL}>
-            <Shape />
-          </Streak>
-        </div>
+    <Frame
+      className={styles.body}
+      controls={
+        <Controls>
+          <Control
+            label="Technique"
+            options={TECHNIQUES}
+            value={technique}
+            onChange={setTechnique}
+          />
+          <Control
+            label="Shutter"
+            options={SHUTTERS}
+            value={shutter}
+            onChange={setShutter}
+          />
+          <Control
+            label="Speed"
+            options={SPEEDS}
+            value={speed}
+            onChange={setSpeed}
+          />
+        </Controls>
+      }
+    >
+      <div ref={stage} className={styles.track}>
+        <Streak ref={streak} technique={technique} {...PANEL}>
+          <Shape />
+        </Streak>
       </div>
-      <Controls>
-        <Control
-          label="Technique"
-          options={TECHNIQUES}
-          value={technique}
-          onChange={setTechnique}
-        />
-        <Control
-          label="Shutter"
-          options={SHUTTERS}
-          value={shutter}
-          onChange={setShutter}
-        />
-        <Control
-          label="Speed"
-          options={SPEEDS}
-          value={speed}
-          onChange={setSpeed}
-        />
-      </Controls>
-    </div>
+    </Frame>
   );
 }
