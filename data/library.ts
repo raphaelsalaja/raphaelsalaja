@@ -10,6 +10,14 @@ export type Post = {
 export const posts: Post[] = (
   [
     {
+      slug: "beauty-cant-be-prompted",
+      title: "Beauty Can't Be Prompted",
+      description:
+        "Build your own skills before you build your agents.",
+      date: "2026-11-29",
+      category: "Thoughts",
+    },
+    {
       slug: "sauce",
       title: "Sauce",
       description:
