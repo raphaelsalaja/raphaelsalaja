@@ -1,4 +1,3 @@
-import { BotsPreview } from "@/components/bots";
 import { Coffee } from "@/components/coffee";
 import { JsonLd } from "@/components/json-ld";
 import { Writing } from "@/components/library";
@@ -23,7 +22,6 @@ export function Home() {
           <About components={{ a: BioLink }} />
         </section>
       </div>
-      <BotsPreview />
       <Projects />
       <Experiments />
       <Writing />

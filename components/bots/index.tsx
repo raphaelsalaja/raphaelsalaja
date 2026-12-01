@@ -1,18 +1,8 @@
 import "@/styles/mdx.css";
 
-import { Section } from "@/components/section";
 import { areaSlug, botsByArea, leadBot } from "@/data/bots";
 import { BotCard } from "./card";
-import { BotPile } from "./pile";
 import styles from "./styles.module.css";
-
-export function BotsPreview() {
-  return (
-    <Section id="bots" title="Grok Bots">
-      <BotPile />
-    </Section>
-  );
-}
 
 export function Bots() {
   return (

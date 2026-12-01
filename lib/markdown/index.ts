@@ -79,8 +79,6 @@ async function home() {
     about,
     "## Skills",
     `[Skills](${markdownHref("/skills")}): Agent skills for building interfaces with coding agents. Every rule shows the broken line and the line that replaces it.`,
-    "## Grok Bots",
-    `[View Bots](${markdownHref("/bots")}): A team of Grok Bots, each with one job.`,
     "## Projects",
     list(
       projects.map(

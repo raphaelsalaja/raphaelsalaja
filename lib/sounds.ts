@@ -46,11 +46,6 @@ export function play(kind: Sound) {
   }
 }
 
-/** Starts audio from inside a gesture so later, gesture-less sounds can play. */
-export function unlockAudio() {
-  audio();
-}
-
 /**
  * Creates the context ahead of the first press. Making one blocks the main
  * thread for tens of milliseconds, which would otherwise land on that press.
@@ -63,20 +58,6 @@ export function prepareAudio() {
     context = new Audio({ latencyHint: "interactive" });
   } catch {
     // Without a context the first press makes one, as before.
-  }
-}
-
-/** A soft thud scaled by `strength` (0 to 1). Silent until audio is unlocked. */
-export function playBump(strength: number) {
-  if (context?.state !== "running") return;
-  try {
-    const dest = destination(context);
-    const drift = spread();
-    const peak = Math.min(1, Math.max(0, strength));
-    tone(context, dest, 150 * drift, 64, 0.1 * peak, 0.07, "sine");
-    burst(context, dest, 520 * drift, "lowpass", 0.05 * peak, 0.03);
-  } catch {
-    // A failed sound should never interrupt the motion that triggered it.
   }
 }
 
