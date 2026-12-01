@@ -3,7 +3,6 @@ import type { Metadata, Viewport } from "next";
 import { Roboto_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import { Back } from "@/components/back";
-import { Prompts } from "@/components/prompts";
 import { Sounds } from "@/components/sounds";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 
@@ -69,7 +68,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Sounds />
-        <Prompts />
         <Analytics />
       </body>
     </html>

@@ -23,7 +23,6 @@
     "@web-kits/blur": "workspace:*",
     "@web-kits/motion-blur": "^0.1.0",
     "@web-kits/springboard": "workspace:*",
-    "calligraph": "^1.4.1",
     "cambio": "^1.1.5",
     "clsx": "^2.1.1",
     "matter-js": "^0.20.0",
