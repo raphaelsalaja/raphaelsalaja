@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { posts } from "@/data/library";
 import { workPages } from "@/data/work";
@@ -136,9 +136,10 @@ const readPost = (
     const text = plain(match[1]);
     const end = (match.index ?? 0) + match[0].length;
     const rest = source.slice(end).replace(/^\s+/, "");
-    const next = rest.startsWith("<") || rest.startsWith("#")
-      ? ""
-      : plain(rest.split(/\n\s*\n/)[0] ?? "");
+    const next =
+      rest.startsWith("<") || rest.startsWith("#")
+        ? ""
+        : plain(rest.split(/\n\s*\n/)[0] ?? "");
     let name = "";
     let best = 0;
     let bestIndex = -1;
@@ -166,33 +167,34 @@ const readPost = (
   });
 };
 
-export const captions = (): Caption[] => [
-  ...posts.map((post) =>
-    readPost(
-      `/library/${post.slug}`,
-      post.title,
-      path.join(process.cwd(), "content/library", post.slug, "index.mdx"),
-      path.join(process.cwd(), "content/library", post.slug, "demos"),
-      "library",
-    ),
-  ),
-  ...workPages.map((item) =>
-    readPost(
-      item.href,
-      item.title,
-      path.join(
-        process.cwd(),
-        "content/work",
-        item.href.replace("/work/", ""),
-        "index.mdx",
+export const captions = (): Caption[] =>
+  [
+    ...posts.map((post) =>
+      readPost(
+        `/library/${post.slug}`,
+        post.title,
+        path.join(process.cwd(), "content/library", post.slug, "index.mdx"),
+        path.join(process.cwd(), "content/library", post.slug, "demos"),
+        "library",
       ),
-      path.join(
-        process.cwd(),
-        "content/work",
-        item.href.replace("/work/", ""),
-        "demos",
-      ),
-      "work",
     ),
-  ),
-].flat();
+    ...workPages.map((item) =>
+      readPost(
+        item.href,
+        item.title,
+        path.join(
+          process.cwd(),
+          "content/work",
+          item.href.replace("/work/", ""),
+          "index.mdx",
+        ),
+        path.join(
+          process.cwd(),
+          "content/work",
+          item.href.replace("/work/", ""),
+          "demos",
+        ),
+        "work",
+      ),
+    ),
+  ].flat();

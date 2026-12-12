@@ -63,6 +63,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
       </head>
       <body>
+        <script
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: static class flag, before paint
+          dangerouslySetInnerHTML={{
+            __html: "document.documentElement.classList.add('js')",
+          }}
+        />
         <main>
           <Back />
           {children}

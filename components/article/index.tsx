@@ -10,6 +10,7 @@ import { Coffee } from "@/components/coffee";
 import { Demo } from "@/components/demo";
 import { Image } from "@/components/image";
 import { JsonLd } from "@/components/json-ld";
+import { JustifiedParagraph } from "@/components/justify/paragraph";
 import { articleJsonLd, formatLongDate, sourceUrl } from "@/lib/site";
 
 const components: MDXComponents = {
@@ -25,7 +26,7 @@ const components: MDXComponents = {
     ) {
       return only[0];
     }
-    return <p>{children}</p>;
+    return <JustifiedParagraph>{children}</JustifiedParagraph>;
   },
 };
 
