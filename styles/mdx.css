@@ -351,3 +351,37 @@ article {
     }
   }
 }
+
+/* The lock reserves the justified line count before script runs, so setting
+   the lines does not move the page. Without script the paragraph stays ragged. */
+p.justified {
+  container-type: inline-size;
+  font-feature-settings:
+    "calt" 0,
+    "liga" 0,
+    "clig" 0,
+    "dlig" 0,
+    "hlig" 0,
+    "kern" 1,
+    "ccmp" 1,
+    "locl" 1;
+  font-variant-ligatures: none;
+}
+
+p.justified > .lock {
+  display: block;
+  color: inherit;
+}
+
+.js p.justified:not([data-ready]):not([data-fallback]) > .lock {
+  height: calc(var(--j-lines) * 1lh);
+  overflow: hidden;
+}
+
+p.justified > .lock > .line {
+  display: block;
+  font-kerning: normal;
+  font-variant-ligatures: none;
+  color: inherit;
+  white-space: nowrap;
+}
