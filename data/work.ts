@@ -62,13 +62,6 @@ export const work: WorkItem[] = (
       description: "An elevated dialog component for React.",
     },
     {
-      title: "Progressive Blur",
-      date: "2026-11-08",
-      category: "Experiments",
-      href: "/work/progressive-blur",
-      description: "iOS 27's soft scroll edge, measured and ported.",
-    },
-    {
       title: "The Glass Menu",
       date: "2026-11-07",
       category: "Experiments",

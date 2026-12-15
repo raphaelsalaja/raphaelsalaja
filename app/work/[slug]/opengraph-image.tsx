@@ -1,7 +1,9 @@
+import { notFound } from "next/navigation";
 import { getWorkPage, workPages } from "@/data/work";
 import { ogSize, renderOgImage } from "@/lib/og";
 import { renderMotionBlurOgImage } from "@/lib/og/motion-blur";
 
+export const dynamicParams = false;
 export const size = ogSize;
 export const contentType = "image/png";
 
@@ -21,5 +23,7 @@ export default async function Image({
   const { slug } = await params;
   const image = images[slug];
   if (image) return image();
-  return renderOgImage(getWorkPage(slug)?.title ?? "Raphael Salaja");
+  const item = getWorkPage(slug);
+  if (!item) notFound();
+  return renderOgImage(item.title);
 }
